@@ -11,18 +11,24 @@ const needsConsentUi = isAdsEnabled() || Boolean(SITE.analytics.ga4MeasurementId
   data-consent-banner
   data-consent-active={needsConsentUi ? 'true' : 'false'}
 >
-  <strong id="consent-title" style="display:block;font-size:0.96rem;margin-bottom:4px;">
-    Cookie &amp; Privacy Preferences
-  </strong>
-  <p id="consent-desc" style="margin:0;font-size:0.86rem;color:var(--ink-muted);">
-    We use essential local storage for your dark/light theme preference. With your permission, we also use privacy-respecting analytics and Google AdSense cookies on guide pages. See our <a href="/cookie-policy/">Cookie Policy</a> and <a href="/privacy-policy/">Privacy Policy</a>.
-  </p>
-  <div class="consent-actions">
-    <button type="button" class="btn btn-primary btn-sm" data-consent-accept>
-      Accept All
-    </button>
-    <button type="button" class="btn btn-outline btn-sm" data-consent-reject>
-      Essential Only
-    </button>
+  <div class="container consent-banner-inner">
+    <div class="consent-copy">
+      <strong id="consent-title" class="consent-title">
+        Cookie &amp; Privacy Preferences
+      </strong>
+      <p id="consent-desc" class="consent-desc">
+        We use essential storage for theme settings and optional analytics &amp; AdSense cookies on guides.
+      </p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-consent-accept>
+        Accept All
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" data-consent-reject>
+        Essential Only
+      </button>
+      <a href="/cookie-policy/" class="consent-link">Cookie Policy</a>
+      <a href="/privacy-policy/" class="consent-link">Privacy Policy</a>
+    </div>
   </div>
 </aside>
