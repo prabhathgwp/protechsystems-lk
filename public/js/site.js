@@ -161,9 +161,10 @@
   } catch (e) {}
 
   if (savedConsent === 'granted' || savedConsent === 'denied') {
+    root.setAttribute('data-consent-decided', 'true');
     applyConsentState(savedConsent);
-  } else if (consentActive && banner) {
-    banner.classList.add('visible');
+  } else if (!consentActive) {
+    root.setAttribute('data-consent-decided', 'true');
   }
 
   document.querySelectorAll('[data-consent-accept]').forEach(function (btn) {
@@ -171,7 +172,7 @@
       try {
         localStorage.setItem(CONSENT_KEY, 'granted');
       } catch (e) {}
-      if (banner) banner.classList.remove('visible');
+      root.setAttribute('data-consent-decided', 'true');
       applyConsentState('granted');
     });
   });
@@ -181,14 +182,17 @@
       try {
         localStorage.setItem(CONSENT_KEY, 'denied');
       } catch (e) {}
-      if (banner) banner.classList.remove('visible');
+      root.setAttribute('data-consent-decided', 'true');
       applyConsentState('denied');
     });
   });
 
   document.querySelectorAll('[data-manage-consent]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      if (banner) banner.classList.add('visible');
+      root.removeAttribute('data-consent-decided');
+      if (banner) {
+        banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 

@@ -117,12 +117,14 @@ const combinedSchema = [
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   )}
 
-  {/* Anti-flash theme init + frame-busting fallback (hashed into CSP at build time) */}
+  {/* Anti-flash theme & consent init + frame-busting fallback (hashed into CSP at build time) */}
   <script is:inline>
     (function(){
       try{
         var t=localStorage.getItem('protech-theme');
         if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}
+        var c=localStorage.getItem('protech-consent-v2');
+        if(c==='granted'||c==='denied'){document.documentElement.setAttribute('data-consent-decided','true');}
         if(window.top!==window.self){window.top.location=window.self.location;}
       }catch(e){}
     })();
@@ -133,6 +135,7 @@ const combinedSchema = [
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <Header currentPath={Astro.url.pathname} locale={locale} />
+  <ConsentBanner />
 
   <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : ''}>
     <slot />
@@ -140,7 +143,6 @@ const combinedSchema = [
 
   <Footer />
   <FloatingContact whatsappMessage={whatsappMessage} />
-  <ConsentBanner />
 
   <script src="/js/site.js" defer></script>
   {cfBeacon && (

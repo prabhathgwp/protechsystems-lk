@@ -1348,24 +1348,16 @@ tr:last-child td {
   background: var(--primary-btn);
 }
 
-/* Consent Banner */
+/* Consent Banner (in-flow top notice — zero CLS, never covers WhatsApp/content) */
 .consent-banner {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  z-index: 400;
-  background-color: var(--surface);
+  background-color: var(--bg-soft);
   color: var(--ink);
-  border-top: 1px solid var(--border-strong);
-  padding: 14px 0;
-  box-shadow: var(--shadow-md);
-  display: none;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
 }
 
-.consent-banner.visible {
-  display: block;
+[data-consent-decided="true"] .consent-banner {
+  display: none;
 }
 
 .consent-banner-inner {
@@ -1373,24 +1365,24 @@ tr:last-child td {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 10px 24px;
 }
 
 .consent-copy {
-  flex: 1 1 520px;
+  flex: 1 1 420px;
   min-width: 0;
 }
 
 .consent-title {
   display: block;
-  font-size: 0.94rem;
-  margin-bottom: 3px;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
   color: var(--ink);
 }
 
 .consent-desc {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
 }
 
@@ -1398,7 +1390,7 @@ tr:last-child td {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 8px 14px;
 }
 
 .consent-link {

@@ -3,32 +3,34 @@ import { SITE, isAdsEnabled } from '../config/site.config';
 
 const needsConsentUi = isAdsEnabled() || Boolean(SITE.analytics.ga4MeasurementId);
 ---
-<aside
-  class="consent-banner"
-  id="consent-banner"
-  aria-labelledby="consent-title"
-  aria-describedby="consent-desc"
-  data-consent-banner
-  data-consent-active={needsConsentUi ? 'true' : 'false'}
->
-  <div class="container consent-banner-inner">
-    <div class="consent-copy">
-      <strong id="consent-title" class="consent-title">
-        Cookie &amp; Privacy Preferences
-      </strong>
-      <p id="consent-desc" class="consent-desc">
-        We use essential storage for theme settings and optional analytics &amp; AdSense cookies on guides.
-      </p>
+{needsConsentUi && (
+  <aside
+    class="consent-banner"
+    id="consent-banner"
+    aria-labelledby="consent-title"
+    aria-describedby="consent-desc"
+    data-consent-banner
+    data-consent-active="true"
+  >
+    <div class="container consent-banner-inner">
+      <div class="consent-copy">
+        <strong id="consent-title" class="consent-title">
+          Cookie &amp; Privacy Preferences
+        </strong>
+        <p id="consent-desc" class="consent-desc">
+          We use essential storage for your theme setting and optional analytics &amp; AdSense cookies on guide pages.
+        </p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-consent-accept>
+          Accept All
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-consent-reject>
+          Essential Only
+        </button>
+        <a href="/cookie-policy/" class="consent-link">Cookie Policy</a>
+        <a href="/privacy-policy/" class="consent-link">Privacy Policy</a>
+      </div>
     </div>
-    <div class="consent-actions">
-      <button type="button" class="btn btn-primary btn-sm" data-consent-accept>
-        Accept All
-      </button>
-      <button type="button" class="btn btn-outline btn-sm" data-consent-reject>
-        Essential Only
-      </button>
-      <a href="/cookie-policy/" class="consent-link">Cookie Policy</a>
-      <a href="/privacy-policy/" class="consent-link">Privacy Policy</a>
-    </div>
-  </div>
-</aside>
+  </aside>
+)}
