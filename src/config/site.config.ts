@@ -77,9 +77,9 @@ export const SITE = {
   indexNowKey: 'a7f3c9d14e2b8056f41a9c3e7b2d8041',
 
   // Google AdSense (Config-driven: set to "" or build with ADS=off to emit zero ad code)
-  // TODO: Replace with your real AdSense Publisher ID and Ad Slot IDs after approval
+  // TODO: Paste your 4 responsive Ad Unit Slot IDs below once AdSense approves protechsystems.lk
   adsense: {
-    client: '', // Example: "ca-pub-1234567890123456"
+    client: 'ca-pub-4053455129940957',
     slots: {
       articleTop: '',
       articleMid: '',
@@ -90,8 +90,8 @@ export const SITE = {
 
   // Analytics (loaded ONLY after consent for GA4, or privacy-first Cloudflare Web Analytics)
   analytics: {
-    ga4MeasurementId: '', // TODO: e.g. "G-XXXXXXXXXX"
-    cloudflareBeaconToken: '', // TODO: Optional Cloudflare Web Analytics token
+    ga4MeasurementId: 'G-T1QR1BGQTY',
+    cloudflareBeaconToken: '',
   },
 
   priceRange: 'LKR 950 – LKR 50,000+',

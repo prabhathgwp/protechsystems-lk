@@ -3,10 +3,9 @@ import { SITE, isAdsEnabled } from '../config/site.config';
 
 const needsConsentUi = isAdsEnabled() || Boolean(SITE.analytics.ga4MeasurementId);
 ---
-<div
+<aside
   class="consent-banner"
   id="consent-banner"
-  role="dialog"
   aria-labelledby="consent-title"
   aria-describedby="consent-desc"
   data-consent-banner
@@ -26,4 +25,4 @@ const needsConsentUi = isAdsEnabled() || Boolean(SITE.analytics.ga4MeasurementId
       Essential Only
     </button>
   </div>
-</div>
+</aside>

@@ -87,8 +87,12 @@ function buildCspForHtml(html, relPath) {
   }
   if (hasGa4) {
     scriptSrc.push('https://www.googletagmanager.com');
-    connectSrc.push('https://www.google-analytics.com', 'https://region1.google-analytics.com');
-    imgSrc.push('https://www.google-analytics.com');
+    connectSrc.push(
+      'https://www.google-analytics.com',
+      'https://*.google-analytics.com',
+      'https://*.analytics.google.com'
+    );
+    imgSrc.push('https://www.google-analytics.com', 'https://*.google-analytics.com');
   }
   if (adsEnabled) {
     scriptSrc.push(

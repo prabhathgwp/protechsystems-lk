@@ -82,6 +82,10 @@ const combinedSchema = [
     <meta name="google-site-verification" content={SITE.googleSiteVerification} />
   )}
 
+  {isAdsEnabled() && (
+    <meta name="google-adsense-account" content={SITE.adsense.client} />
+  )}
+
   <meta property="og:type" content={ogType} />
   <meta property="og:locale" content={ogLocale} />
   <meta property="og:site_name" content={SITE.brandName} />
