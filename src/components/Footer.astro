@@ -27,9 +27,12 @@ import { SITE, SERVICES } from '../config/site.config';
           Print studio and IT services center in Kataragama delivering custom books, waterproof school stickers, photo framing, mugs, commercial print, and technical support island-wide across Sri Lanka.
         </p>
         <p style="margin:0;font-size:0.85rem;color:#cbd5e1;">
-          {SITE.address.full}<br />
+          {SITE.address.full} (Opening Soon)<br />
           Email: <a href={`mailto:${SITE.email}`} style="color:#93c5fd;">{SITE.email}</a><br />
-          Phone: <a href={`tel:${SITE.phoneHref}`} style="color:#93c5fd;" data-track="phone-click">{SITE.phoneDisplay}</a>
+          Phone / WhatsApp: <a href={`tel:${SITE.phoneHref}`} style="color:#93c5fd;" data-track="phone-click">{SITE.phoneDisplay}</a><br />
+          {SITE.social.facebook && (
+            <>Facebook: <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">PRO TECH SOLUTIONS</a></>
+          )}
         </p>
       </div>
 

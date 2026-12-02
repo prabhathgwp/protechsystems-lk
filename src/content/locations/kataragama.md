@@ -33,4 +33,4 @@ Kataragama blends a vibrant year-round pilgrimage and tourism economy with local
 - **Kataragama Families & Schools:** Waterproof school name stickers for every new term, framed graduation and family portraits, custom birthday mugs, and neat spiral or softcover binding for student project reports.
 - **Local Shops & Offices:** Rapid document printing, invoice book layouts, computer speed upgrades (SSD/RAM), Windows/Sinhala keyboard installation, and ink-tank or laser printer maintenance without waiting days to ship hardware to Colombo.
 
-Walk in during business hours (Monday–Friday 8:30 AM – 7:00 PM, Saturday 9:00 AM – 5:30 PM) or message us on WhatsApp first to confirm turnaround times.
+Our Kataragama walk-in studio is **opening soon** — online quotes, WhatsApp file checks (`+94 72 656 0404`), and island-wide print & IT inquiries are open daily right now.

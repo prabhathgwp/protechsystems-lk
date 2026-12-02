@@ -69,7 +69,7 @@ const mapEmbedSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE
               </div>
               <div class="form-group">
                 <label for="q-phone">Phone / WhatsApp *</label>
-                <input type="tel" id="q-phone" name="phone" required autocomplete="tel" placeholder="+94 7X XXX XXXX" />
+                <input type="tel" id="q-phone" name="phone" required autocomplete="tel" placeholder="072 656 0404" />
               </div>
             </div>
             <div class="form-grid">
@@ -139,7 +139,10 @@ const mapEmbedSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE
           </p>
           <p style="margin-bottom:10px;">
             <strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
-            <strong>Phone / WhatsApp:</strong> <a href={`tel:${SITE.phoneHref}`} data-track="phone-click">{SITE.phoneDisplay}</a>
+            <strong>Phone / WhatsApp:</strong> <a href={`tel:${SITE.phoneHref}`} data-track="phone-click">{SITE.phoneDisplay}</a><br />
+            {SITE.social.facebook && (
+              <><strong>Facebook:</strong> <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">Follow PRO TECH SOLUTIONS</a></>
+            )}
           </p>
           <p style="margin-bottom:14px;font-size:0.88rem;">
             <strong>Sending Print Files?</strong> Attach original PDFs or camera JPEGs via <em>WhatsApp → Document</em> or email to keep full 300 DPI clarity.
@@ -263,7 +266,7 @@ const mapEmbedSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE
           var d = collectFields();
           var err = validate(d);
           if (err) { showStatus(err, true); return; }
-          var waNum = form.getAttribute('data-wa-number') || '94700000000';
+          var waNum = form.getAttribute('data-wa-number') || '94726560404';
           var url = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(formatSummary(d));
           showStatus('Opening WhatsApp with your structured quote summary...', false);
           window.open(url, '_blank', 'noopener,noreferrer');

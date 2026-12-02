@@ -34,11 +34,11 @@ export const SITE = {
   defaultLocale: 'en',
   defaultTheme: 'dark' as 'dark' | 'light',
 
-  // Business Contact Details (TODO: Replace phone, WhatsApp, and social placeholders with real values)
+  // Business Contact Details
   email: 'info@protechsystems.lk',
-  phoneDisplay: '+94\u00A07X\u00A0XXX\u00A0XXXX', // TODO: Replace with real business phone number
-  phoneHref: '+94700000000', // TODO: Replace with E.164 phone number (no spaces)
-  whatsappNumber: '94700000000', // TODO: Replace with WhatsApp digits only (e.g. 94771234567)
+  phoneDisplay: '+94\u00A072\u00A0656\u00A00404',
+  phoneHref: '+94726560404',
+  whatsappNumber: '94726560404',
 
   address: {
     streetAddress: 'No. 8, Pussadewa Road',
@@ -55,16 +55,13 @@ export const SITE = {
     longitude: 81.3324,
   },
 
-  // TODO: Confirm exact shop opening hours
   openingHours: [
-    { label: 'Monday – Friday', hours: '8:30 AM – 7:00 PM (IST)', schema: 'Mo-Fr 08:30-19:00' },
-    { label: 'Saturday', hours: '9:00 AM – 5:30 PM (IST)', schema: 'Sa 09:00-17:30' },
-    { label: 'Sunday & Poya Days', hours: 'Closed (Online inquiries answered next business day)', schema: '' },
+    { label: 'Kataragama Walk-In Studio', hours: 'Opening Soon (Stay tuned on Facebook & WhatsApp)', schema: '' },
+    { label: 'Online Quotes & WhatsApp Orders', hours: 'Open Daily — Fast Island-Wide Dispatch', schema: '' },
   ],
 
-  // TODO: Add real social profile URLs (empty strings are omitted from sameAs schema)
   social: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/share/1Ch86i1eDF/',
     instagram: '',
     googleBusinessProfile: '',
     linkedin: '',

@@ -52,9 +52,11 @@ const breadcrumbs = [
       <div class="card">
         <h2 style="font-size:1.3rem;">විවෘත වේලාවන්</h2>
         <ul class="card-list" style="margin-bottom:0;">
-          <li><strong>සඳුදා – සිකුරාදා:</strong> පෙ.ව. 8:30 – ප.ව. 7:00</li>
-          <li><strong>සෙනසුරාදා:</strong> පෙ.ව. 9:00 – ප.ව. 5:30</li>
-          <li><strong>ඉරිදා සහ පොහොය දින:</strong> වසා ඇත</li>
+          <li><strong>කතරගම අලෙවිසැල:</strong> ළඟදීම විවෘත කෙරේ (Opening Soon)</li>
+          <li><strong>Online / WhatsApp ඇණවුම්:</strong> දිනපතා විවෘතයි</li>
+          {SITE.social.facebook && (
+            <li><strong>Facebook:</strong>&nbsp;<a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">PRO TECH SOLUTIONS</a></li>
+          )}
         </ul>
       </div>
     </div>

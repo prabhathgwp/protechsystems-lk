@@ -52,9 +52,11 @@ const breadcrumbs = [
       <div class="card">
         <h2 style="font-size:1.3rem;">திறந்திருக்கும் நேரம்</h2>
         <ul class="card-list" style="margin-bottom:0;">
-          <li><strong>திங்கள் – வெள்ளி:</strong> காலை 8:30 – மாலை 7:00</li>
-          <li><strong>சனி:</strong> காலை 9:00 – மாலை 5:30</li>
-          <li><strong>ஞாயிறு &amp; போயா தினம்:</strong> மூடப்படும்</li>
+          <li><strong>கதிர்காமம் நேரடி மையம்:</strong> விரைவில் திறக்கப்படும் (Opening Soon)</li>
+          <li><strong>Online / WhatsApp ஆர்டர்கள்:</strong> தினமும் திறந்திருக்கும்</li>
+          {SITE.social.facebook && (
+            <li><strong>Facebook:</strong>&nbsp;<a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">PRO TECH SOLUTIONS</a></li>
+          )}
         </ul>
       </div>
     </div>

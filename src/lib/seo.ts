@@ -26,6 +26,7 @@ export function buildOrganizationSchema() {
       {
         '@type': 'ContactPoint',
         contactType: 'customer service',
+        telephone: SITE.phoneHref,
         email: SITE.email,
         availableLanguage: ['English', 'Sinhala', 'Tamil'],
         areaServed: 'LK',
@@ -47,6 +48,7 @@ export function buildLocalBusinessSchema() {
     image: `${SITE.siteUrl}/og/home.png`,
     description:
       'Commercial print studio and IT services provider in Kataragama, Sri Lanka offering book printing and binding, waterproof school name stickers, photo framing, sublimation mugs, commercial printing, and computer/printer repair island-wide.',
+    telephone: SITE.phoneHref,
     email: SITE.email,
     priceRange: SITE.priceRange,
     address: {
@@ -66,7 +68,7 @@ export function buildLocalBusinessSchema() {
       '@type': 'Country',
       name: 'Sri Lanka',
     },
-    openingHours,
+    ...(openingHours.length ? { openingHours } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };
 }
