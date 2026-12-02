@@ -153,6 +153,12 @@ a {
   text-decoration: none;
 }
 
+p a:not(.btn):not(.icon-btn),
+.prose li a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 a:hover {
   text-decoration: underline;
 }
