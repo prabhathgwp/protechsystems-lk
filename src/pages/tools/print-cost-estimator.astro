@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE } from '../../config/site.config';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Tools', url: '/tools/' },
+  { name: 'Print Cost Estimator', url: '/tools/print-cost-estimator/' },
+];
+---
+<BaseLayout
+  title="Book & Thesis Print Cost Estimator (LKR) | PRO TECH"
+  description="Estimate LKR printing & binding costs in Sri Lanka for A4, B5, and A5 books, theses, and workbooks by pages, color split, paper GSM, binding & copies."
+  canonicalPath="/tools/print-cost-estimator/"
+  ogImage="/og/tools-print-cost-estimator.png"
+  enableAds={true}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="badge">Free LKR Estimator</span>
+      <h1 style="margin-top:12px;">Print &amp; Binding Cost Estimator (Sri Lanka)</h1>
+      <p class="section-lead">
+        Calculate a realistic Sri Lankan Rupee (LKR) range for thesis printing, tuition books, or manuals in seconds, then send your exact breakdown directly via WhatsApp for a confirmed quote.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items:start;">
+      <div class="form-card" id="estimator-form" data-wa-number={SITE.whatsappNumber}>
+        <h2 style="font-size:1.3rem;margin-bottom:18px;">Enter Your Book Specifications</h2>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="bw-pages">Black &amp; White Pages</label>
+            <input type="number" id="bw-pages" min="0" max="2000" value="100" required />
+          </div>
+          <div class="form-group">
+            <label for="color-pages">Full-Color Pages</label>
+            <input type="number" id="color-pages" min="0" max="2000" value="15" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="paper-size">Paper Size</label>
+            <select id="paper-size">
+              <option value="A4">A4 (210 &times; 297 mm)</option>
+              <option value="B5">B5 (176 &times; 250 mm)</option>
+              <option value="A5">A5 (148 &times; 210 mm)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="paper-gsm">Interior Paper Stock</label>
+            <select id="paper-gsm">
+              <option value="80">80gsm Uncoated Bond</option>
+              <option value="100">100gsm Premium Thesis Bond</option>
+              <option value="130">130gsm Coated Art Paper</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="binding">Binding Method</label>
+            <select id="binding">
+              <option value="wire-o">Wire-O Metal Spiral</option>
+              <option value="perfect">Softcover Perfect Bound</option>
+              <option value="hardcover">Cloth Hardcover (Thesis Foil)</option>
+              <option value="saddle">Saddle Stitch (8–48 pages)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="copies">Number of Copies</label>
+            <input type="number" id="copies" min="1" max="1000" value="2" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="duplex">Print Sides</label>
+          <select id="duplex">
+            <option value="double">Double-Sided (Duplex)</option>
+            <option value="single">Single-Sided (1 page per leaf)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:20px;">
+        <div class="result-box" aria-live="polite">
+          <span class="section-tag">Estimated Range</span>
+          <div class="result-price" id="est-range">LKR 4,300 &ndash; LKR 5,100</div>
+          <p id="est-summary" style="font-size:0.9rem;color:var(--ink-muted);margin:0 0 16px;">
+            2 copies &bull; 115 total pages (100 B&amp;W + 15 color) &bull; A4 80gsm &bull; Wire-O Spiral.
+          </p>
+          <p style="font-size:0.82rem;color:var(--ink-subtle);margin:0 0 18px;">
+            * Indicative estimate only; final studio quotes include bulk volume discounts and exact courier calculation.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="est-wa-link" class="btn btn-wa" href="/contact/" target="_blank" rel="noopener noreferrer" data-track="tool-quote-whatsapp">
+              Send Specs on WhatsApp
+            </a>
+            <a class="btn btn-outline" href="/services/book-printing-binding/">Book Printing Rates</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;font-size:1rem;">Related Reading</h3>
+          <ul class="card-list" style="margin-bottom:0;">
+            <li><a href="/guides/thesis-book-printing-sri-lanka/">Thesis &amp; Book Printing Guide (Sri Lanka)</a></li>
+            <li><a href="/guides/wire-o-vs-perfect-binding-vs-hardcover/">Wire-O vs Perfect Binding vs Hardcover</a></li>
+            <li><a href="/guides/paper-gsm-guide-flyers-cards-books/">Paper Weight (GSM) Guide</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:28px;">
+      <AdSlot slot="articleEnd" variant="banner" />
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('estimator-form');
+      if (!form) return;
+      var waNum = form.getAttribute('data-wa-number') || '94700000000';
+      var ids = ['bw-pages', 'color-pages', 'paper-size', 'paper-gsm', 'binding', 'copies', 'duplex'];
+      var els = {};
+      ids.forEach(function (id) { els[id] = document.getElementById(id); });
+      var outRange = document.getElementById('est-range');
+      var outSummary = document.getElementById('est-summary');
+      var outWa = document.getElementById('est-wa-link');
+
+      var bindingCost = { 'wire-o': 550, perfect: 850, hardcover: 2100, saddle: 300 };
+      var sizeFactor = { A4: 1.0, B5: 0.9, A5: 0.65 };
+      var gsmFactor = { '80': 1.0, '100': 1.2, '130': 1.5 };
+
+      function calc() {
+        var bw = Math.max(0, parseInt(els['bw-pages'].value, 10) || 0);
+        var col = Math.max(0, parseInt(els['color-pages'].value, 10) || 0);
+        var copies = Math.max(1, parseInt(els['copies'].value, 10) || 1);
+        var size = els['paper-size'].value;
+        var gsm = els['paper-gsm'].value;
+        var binding = els['binding'].value;
+        var duplex = els['duplex'].value;
+
+        var totalPages = bw + col;
+        var sf = sizeFactor[size] || 1;
+        var gf = gsmFactor[gsm] || 1;
+        var paperMult = duplex === 'single' ? 1.15 : 1.0;
+
+        var perCopy = (bw * 11 + col * 42) * sf * gf * paperMult + (bindingCost[binding] || 550);
+        if (perCopy < 1850 && copies === 1 && totalPages > 0) perCopy = Math.max(perCopy, 1850);
+
+        var volDiscount = copies >= 100 ? 0.78 : copies >= 50 ? 0.84 : copies >= 20 ? 0.9 : 1.0;
+        var baseTotal = Math.round((perCopy * copies * volDiscount) / 50) * 50;
+        var low = Math.max(950, Math.round((baseTotal * 0.92) / 50) * 50);
+        var high = Math.max(low + 250, Math.round((baseTotal * 1.1) / 50) * 50);
+
+        outRange.textContent = 'LKR ' + low.toLocaleString('en-LK') + ' \u2013 LKR ' + high.toLocaleString('en-LK');
+        var summary = copies + ' cop' + (copies === 1 ? 'y' : 'ies') + ' \u2022 ' + totalPages + ' pages (' + bw + ' B&W + ' + col + ' color) \u2022 ' + size + ' ' + gsm + 'gsm (' + duplex + '-sided) \u2022 ' + binding + ' binding.';
+        outSummary.textContent = summary;
+
+        var waMsg = 'Hi PRO TECH SOLUTIONS, I used your Print Cost Estimator:\n' + summary + '\nEstimated range: ' + outRange.textContent + '\nCould you please confirm a final quote?';
+        outWa.setAttribute('href', 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(waMsg));
+      }
+
+      ids.forEach(function (id) {
+        els[id].addEventListener('input', calc);
+        els[id].addEventListener('change', calc);
+      });
+      calc();
+    })();
+  </script>
+</BaseLayout>

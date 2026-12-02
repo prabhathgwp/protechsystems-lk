@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, ORDER_STEPS } from '../config/site.config';
+import { buildBreadcrumbSchema, buildLocalBusinessSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'About Us', url: '/about/' },
+];
+---
+<BaseLayout
+  title="About PRO TECH SOLUTIONS | Print Studio & IT Center Kataragama"
+  description="Meet PRO TECH SOLUTIONS at No. 8, Pussadewa Road, Kataragama, Sri Lanka — commercial printing, book binding, school name stickers, framing & IT support."
+  canonicalPath="/about/"
+  ogImage="/og/about.png"
+  schema={[buildBreadcrumbSchema(breadcrumbs), buildLocalBusinessSchema()]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Our Studio &amp; Mission</span>
+      <h1>About {SITE.brandName}</h1>
+      <p class="section-lead">
+        A dedicated commercial print studio and practical IT workshop based in Kataragama, Sri Lanka, serving local customers and island-wide online orders with human pre-press care.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="prose">
+        <h2>Two Disciplines That Make Each Other Stronger</h2>
+        <p>
+          <strong>PRO TECH SOLUTIONS</strong> was built on a straightforward observation: modern printing is an IT craft, and small offices need one dependable partner who understands both high-precision print production and the computers, networks, and printers behind everyday business operations.
+        </p>
+        <p>
+          From our studio at <strong>{SITE.address.full}</strong>, we handle everything from a single university student's hardcover dissertation or a parent's pack of waterproof school name stickers to hotel menus, framed photography, custom corporate mugs, and small-office PC and printer maintenance.
+        </p>
+        <h2>Our Quality Standards</h2>
+        <ul>
+          <li><strong>Human Pre-Press Inspection:</strong> We check trim bleed, 300 DPI sharpness, Sinhala/Tamil/English font embedding, and binding gutters before printing begins.</li>
+          <li><strong>No Hidden Charges:</strong> Every customer receives an upfront LKR estimate and a digital proof before production starts.</li>
+          <li><strong>Sri Lanka–Tested Materials:</strong> Waterproof laminated PVC vinyl stickers, thermally laminated book covers, archival satin photo media, and moisture-sealed courier packaging built for tropical humidity.</li>
+          <li><strong>Honest IT Advice:</strong> We diagnose hardware faults transparently and recommend practical upgrades (like SSDs and backups) before suggesting unnecessary replacements.</li>
+        </ul>
+      </div>
+
+      <div style="display:grid;gap:20px;align-content:start;">
+        <div class="card">
+          <h2 style="font-size:1.25rem;margin-bottom:10px;">Studio Location &amp; Hours</h2>
+          <p style="margin-bottom:10px;"><strong>Address:</strong> {SITE.address.full}</p>
+          <p style="margin-bottom:10px;"><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          <p style="margin-bottom:14px;"><strong>Phone / WhatsApp:</strong> <a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a></p>
+          <ul class="card-list" style="margin-bottom:0;">
+            {SITE.openingHours.map((h) => (
+              <li><strong>{h.label}:</strong>&nbsp;{h.hours}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Explore Our Resources</h3>
+          <ul class="card-list" style="margin-bottom:16px;">
+            <li><a href="/services/">Services &amp; LKR Starting Rates</a></li>
+            <li><a href="/guides/">12 Original Print &amp; IT Guides</a></li>
+            <li><a href="/tools/">4 Free Online Print Calculators</a></li>
+            <li><a href="/locations/">Regional &amp; Island-Wide Delivery Areas</a></li>
+          </ul>
+          <a class="btn btn-primary btn-sm" href="/contact/">Contact Our Studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">How We Work</span>
+        <h2>Our 4-Step Order &amp; Quality Workflow</h2>
+      </div>
+      <div class="grid-4">
+        {ORDER_STEPS.map((s) => (
+          <div class="step-card">
+            <span class="step-num">{s.step}</span>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

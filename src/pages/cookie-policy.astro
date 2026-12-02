@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site.config';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Cookie Policy', url: '/cookie-policy/' },
+];
+---
+<BaseLayout
+  title="Cookie Policy | PRO TECH SOLUTIONS"
+  description="Details on essential local storage, optional analytics cookies, and Google AdSense cookies used on protechsystems.lk, plus how to manage your preferences."
+  canonicalPath="/cookie-policy/"
+  ogImage="/og/cookie-policy.png"
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Transparency</span>
+      <h1>Cookie Policy</h1>
+      <p class="section-lead">Effective Date: December 2, 2026 &mdash; {SITE.brandName}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p>This Cookie Policy explains how <strong>{SITE.domain}</strong> uses browser storage and cookies, and how you control them.</p>
+      <h2>1. Essential Storage (Always Active)</h2>
+      <ul>
+        <li><code>protech-theme</code>: Remembers whether you prefer Dark Mode or Light Mode so pages render cleanly without flickering.</li>
+        <li><code>protech-consent-v2</code>: Remembers your cookie consent choice so we do not repeatedly prompt you.</li>
+        <li><code>protech-pdf-checklist-v1</code>: Saves your tick boxes locally if you use our PDF Print-Readiness Checklist tool.</li>
+      </ul>
+      <h2>2. Optional Analytics Cookies (Consent-Gated)</h2>
+      <p>When Google Analytics 4 is active and you click <em>Accept All</em>, analytics cookies help us understand which guides and tools are most helpful to Sri Lankan visitors.</p>
+      <h2>3. Advertising Cookies (Google AdSense — Guide &amp; Tool Pages Only)</h2>
+      <p>We never place ads on our Homepage, Service pages, Contact page, or Legal pages. On our educational Guides and Free Tools pages (when enabled), Google AdSense and DoubleClick may set cookies to measure ad delivery and show relevant ads. You can manage preferences anytime using the button below or via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</p>
+      <p style="margin-top:20px;">
+        <button type="button" class="btn btn-outline btn-sm" data-manage-consent>Manage Cookie Preferences</button>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

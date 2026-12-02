@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SERVICES, formatLkr, buildWhatsAppUrl } from '../../config/site.config';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return locations.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+const waMessage = `Hi PRO TECH SOLUTIONS, I am enquiring from ${data.city} about printing or IT services.`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Locations', url: '/locations/' },
+  { name: data.city, url: `/locations/${entry.id}/` },
+];
+---
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  canonicalPath={`/locations/${entry.id}/`}
+  ogImage={`/og/locations-${entry.id}.png`}
+  whatsappMessage={waMessage}
+  schema={[buildBreadcrumbSchema(breadcrumbs), buildFaqSchema(data.faqs)]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="badge">{data.district} &bull; {data.deliveryWindow}</span>
+      <h1 style="margin-top:12px;">Printing &amp; IT Services in {data.city}</h1>
+      <p class="section-lead">{data.description}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+        <a class="btn btn-primary" href={`/contact/?city=${encodeURIComponent(data.city)}`}>Request Quote for {data.city}</a>
+        <a class="btn btn-wa" href={buildWhatsAppUrl(waMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp-click">WhatsApp Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <div class="prose">
+        <Content />
+
+        <h2>Highlights for {data.city} Customers</h2>
+        <ul>
+          {data.localHighlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <h2>Available Services &amp; Starting LKR Rates</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Turnaround</th>
+                <th>Starting Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SERVICES.map((s) => (
+                <tr>
+                  <td><strong><a href={`/services/${s.slug}/`}>{s.name}</a></strong></td>
+                  <td>{s.turnaround}</td>
+                  <td><strong>{formatLkr(s.startingPriceLkr)}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Questions from {data.city} Clients</h2>
+        <div class="faq-list" style="margin-top:16px;">
+          {data.faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <div class="faq-answer">{faq.answer}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <aside class="article-sidebar" aria-label="Delivery Logistics">
+        <div class="card">
+          <span class="section-tag">Dispatch &amp; Support</span>
+          <h2 style="font-size:1.2rem;margin-bottom:8px;">{data.city} Logistics</h2>
+          <p style="font-size:0.88rem;">
+            <strong>Service Mode:</strong> {data.serviceMode}<br />
+            <strong>Turnaround / Delivery:</strong> {data.deliveryWindow}<br />
+            <strong>Studio Hub:</strong> No. 8, Pussadewa Road, Kataragama
+          </p>
+          <a class="btn btn-primary" href={`/contact/?city=${encodeURIComponent(data.city)}`}>Start an Order</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site.config';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+// TODO: Have a native Sinhala speaker review and refine all translated copy below.
+
+const alternates = [
+  { hreflang: 'en', href: '/contact/' },
+  { hreflang: 'si', href: '/si/contact/' },
+  { hreflang: 'ta', href: '/ta/contact/' },
+  { hreflang: 'x-default', href: '/contact/' },
+];
+
+const breadcrumbs = [
+  { name: 'මුල් පිටුව', url: '/si/' },
+  { name: 'සම්බන්ධ වන්න', url: '/si/contact/' },
+];
+---
+<BaseLayout
+  title="සම්බන්ධ වන්න සහ මිල ගණන් විමසන්න | PRO TECH SOLUTIONS"
+  description="කතරගම PRO TECH SOLUTIONS මුද්‍රණ සහ IT සේවා ආයතනය අමතන්න. WhatsApp, ඊමේල් සහ ස්ථාන විස්තර."
+  canonicalPath="/si/contact/"
+  ogImage="/og/contact.png"
+  locale="si"
+  alternates={alternates}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">සම්බන්ධතා විස්තර</span>
+      <h1>PRO TECH SOLUTIONS අමතන්න</h1>
+      <p class="section-lead">පොත් මුද්‍රණය, පාසල් ස්ටිකර්, ඡායාරූප රාමු කිරීම හෝ පරිගණක/ප්‍රින්ටර් සේවා සඳහා ඉක්මන් LKR මිල ගණනක් ලබා ගන්න.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 style="font-size:1.3rem;">ලිපිනය සහ සම්බන්ධතා</h2>
+        <p><strong>ලිපිනය:</strong> අංක 8, පුස්සදේව පාර, කතරගම, ශ්‍රී ලංකාව</p>
+        <p><strong>ඊමේල්:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p><strong>දුරකථන / WhatsApp:</strong> <a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <a class="btn btn-wa" href={buildWhatsAppUrl('ආයුබෝවන් PRO TECH SOLUTIONS, මට මුද්‍රණ/IT ඇණවුමක් පිළිබඳව විමසීමට අවශ්‍යයි.')} target="_blank" rel="noopener noreferrer">WhatsApp පණිවිඩයක් යවන්න</a>
+          <a class="btn btn-primary" href="/contact/">සම්පූර්ණ Quote පෝරමය (EN)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.3rem;">විවෘත වේලාවන්</h2>
+        <ul class="card-list" style="margin-bottom:0;">
+          <li><strong>සඳුදා – සිකුරාදා:</strong> පෙ.ව. 8:30 – ප.ව. 7:00</li>
+          <li><strong>සෙනසුරාදා:</strong> පෙ.ව. 9:00 – ප.ව. 5:30</li>
+          <li><strong>ඉරිදා සහ පොහොය දින:</strong> වසා ඇත</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

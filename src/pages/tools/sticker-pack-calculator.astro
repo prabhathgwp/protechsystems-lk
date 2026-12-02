@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE } from '../../config/site.config';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Tools', url: '/tools/' },
+  { name: 'Sticker Pack Calculator', url: '/tools/sticker-pack-calculator/' },
+];
+---
+<BaseLayout
+  title="School Name Sticker Pack Calculator | PRO TECH SOLUTIONS"
+  description="Calculate how many waterproof school name stickers your child needs for books, bottles, lunch boxes & stationery and find the best LKR pack size."
+  canonicalPath="/tools/sticker-pack-calculator/"
+  ogImage="/og/tools-sticker-pack-calculator.png"
+  enableAds={true}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="badge">School Planning Tool</span>
+      <h1 style="margin-top:12px;">Waterproof School Sticker Pack Calculator</h1>
+      <p class="section-lead">
+        Enter your child's school booklist items below to calculate the exact label count and recommended waterproof vinyl pack (30, 60, or 120 labels).
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items:start;">
+      <div class="form-card" id="sticker-calc" data-wa-number={SITE.whatsappNumber}>
+        <h2 style="font-size:1.3rem;margin-bottom:18px;">Items to Label</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="st-books">Exercise Books &amp; Textbooks</label>
+            <input type="number" id="st-books" min="0" max="100" value="18" />
+          </div>
+          <div class="form-group">
+            <label for="st-bottles">Water Bottles &amp; Lunch Boxes</label>
+            <input type="number" id="st-bottles" min="0" max="20" value="4" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="st-stationery">Pencil Box, Rulers, Colors &amp; Tools</label>
+            <input type="number" id="st-stationery" min="0" max="60" value="12" />
+          </div>
+          <div class="form-group">
+            <label for="st-spares">Spare Labels for Next Term</label>
+            <input type="number" id="st-spares" min="0" max="60" value="10" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="st-finish">Preferred Vinyl Finish</label>
+          <select id="st-finish">
+            <option value="Waterproof Matte Vinyl">Waterproof Matte Vinyl</option>
+            <option value="Waterproof Glossy Vinyl">Waterproof Glossy Vinyl</option>
+            <option value="Holographic Sparkle Vinyl">Holographic Sparkle Vinyl</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:20px;">
+        <div class="result-box" aria-live="polite">
+          <span class="section-tag">Recommended Pack</span>
+          <div class="result-price" id="st-pack-name">Standard Pack (60 Labels)</div>
+          <p id="st-pack-detail" style="font-size:0.92rem;color:var(--ink-muted);margin:0 0 18px;">
+            Total needed: 44 labels &bull; Estimated price: LKR 1,450 (leaves 16 spare waterproof stickers).
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="st-wa-link" class="btn btn-wa" href="/contact/" target="_blank" rel="noopener noreferrer" data-track="tool-sticker-whatsapp">
+              Order This Pack on WhatsApp
+            </a>
+            <a class="btn btn-outline" href="/services/school-name-stickers/">View Sticker Details</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;font-size:1rem;">Helpful Sticker Guide</h3>
+          <p style="font-size:0.88rem;margin-bottom:0;">
+            Read <a href="/guides/waterproof-school-name-stickers-guide/">Waterproof School Name Stickers: Sizes, Vinyl Types &amp; Care</a> to learn the 24-hour cure rule for water bottles.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:28px;">
+      <AdSlot slot="articleEnd" variant="banner" />
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('sticker-calc');
+      if (!form) return;
+      var waNum = form.getAttribute('data-wa-number') || '94700000000';
+      var ids = ['st-books', 'st-bottles', 'st-stationery', 'st-spares', 'st-finish'];
+      var els = {};
+      ids.forEach(function (id) { els[id] = document.getElementById(id); });
+      var outName = document.getElementById('st-pack-name');
+      var outDetail = document.getElementById('st-pack-detail');
+      var outWa = document.getElementById('st-wa-link');
+
+      function update() {
+        var total =
+          (parseInt(els['st-books'].value, 10) || 0) +
+          (parseInt(els['st-bottles'].value, 10) || 0) +
+          (parseInt(els['st-stationery'].value, 10) || 0) +
+          (parseInt(els['st-spares'].value, 10) || 0);
+        var finish = els['st-finish'].value;
+
+        var pack, count, price;
+        if (total <= 30) {
+          pack = 'Starter Pack (30 Labels)'; count = 30; price = 950;
+        } else if (total <= 60) {
+          pack = 'Standard School Pack (60 Labels)'; count = 60; price = 1450;
+        } else {
+          var packs = Math.ceil(total / 120);
+          pack = packs === 1 ? 'Mega Full-Term Pack (120 Labels)' : packs + ' \u00d7 Mega Packs (' + packs * 120 + ' Labels)';
+          count = packs * 120;
+          price = packs * 2350;
+        }
+
+        var extra = Math.max(0, count - total);
+        outName.textContent = pack;
+        outDetail.textContent = 'Total items counted: ' + total + ' \u2022 Starting price: LKR ' + price.toLocaleString('en-LK') + ' (' + finish + ', includes ' + extra + ' bonus spare labels).';
+        var msg = 'Hi PRO TECH SOLUTIONS, I would like to order the ' + pack + ' in ' + finish + ' (estimated LKR ' + price.toLocaleString('en-LK') + ').';
+        outWa.setAttribute('href', 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg));
+      }
+
+      ids.forEach(function (id) {
+        els[id].addEventListener('input', update);
+        els[id].addEventListener('change', update);
+      });
+      update();
+    })();
+  </script>
+</BaseLayout>

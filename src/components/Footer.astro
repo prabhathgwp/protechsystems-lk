@@ -1,0 +1,92 @@
+---
+import { Picture } from 'astro:assets';
+import logoImg from '../assets/logo.jpg';
+import { SITE, SERVICES } from '../config/site.config';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <Picture
+            src={logoImg}
+            widths={[36, 72]}
+            sizes="36px"
+            formats={['avif', 'webp']}
+            fallbackFormat="jpeg"
+            alt=""
+            width={36}
+            height={36}
+            class="footer-logo"
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{SITE.brandName}</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.88rem;color:#94a3b8;">
+          Print studio and IT services center in Kataragama delivering custom books, waterproof school stickers, photo framing, mugs, commercial print, and technical support island-wide across Sri Lanka.
+        </p>
+        <p style="margin:0;font-size:0.85rem;color:#cbd5e1;">
+          {SITE.address.full}<br />
+          Email: <a href={`mailto:${SITE.email}`} style="color:#93c5fd;">{SITE.email}</a><br />
+          Phone: <a href={`tel:${SITE.phoneHref}`} style="color:#93c5fd;" data-track="phone-click">{SITE.phoneDisplay}</a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          {SERVICES.map((service) => (
+            <li><a href={`/services/${service.slug}/`}>{service.shortName}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Service Areas</h3>
+        <ul>
+          <li><a href="/locations/kataragama/">Kataragama Studio</a></li>
+          <li><a href="/locations/tissamaharama/">Tissamaharama</a></li>
+          <li><a href="/locations/wellawaya/">Wellawaya</a></li>
+          <li><a href="/locations/monaragala/">Monaragala</a></li>
+          <li><a href="/locations/hambantota/">Hambantota</a></li>
+          <li><a href="/locations/colombo-islandwide/">Colombo &amp; Island-Wide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="/guides/">Print &amp; IT Guides</a></li>
+          <li><a href="/tools/">Free Print Tools</a></li>
+          <li><a href="/gallery/">Work Gallery</a></li>
+          <li><a href="/reviews/">Customer Reviews</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal &amp; Languages</h3>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          <li><a href="/refund-policy/">Reprint &amp; Refund Policy</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="/ad-disclosure/">Ad Disclosure</a></li>
+          <li>
+            <button type="button" data-manage-consent>Manage cookie preferences</button>
+          </li>
+          <li style="padding-top:6px;">
+            <a href="/" lang="en">English</a> &middot; <a href="/si/" lang="si">සිංහල</a> &middot; <a href="/ta/" lang="ta">தமிழ்</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> {SITE.brandName} ({SITE.domain}). All rights reserved.</span>
+      <span>Printing &amp; IT Solutions &mdash; Kataragama &amp; Island-Wide Sri Lanka</span>
+    </div>
+  </div>
+</footer>

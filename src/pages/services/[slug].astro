@@ -1,0 +1,179 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ORDER_STEPS, formatLkr, buildWhatsAppUrl } from '../../config/site.config';
+import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((entry) => ({
+    params: { slug: entry.data.slugKey },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+
+const allGuides = await getCollection('guides');
+const relatedGuides = allGuides.filter((g) => data.relatedGuides.includes(g.id));
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  { name: data.title, url: `/services/${data.slugKey}/` },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildServiceSchema({
+    name: data.title,
+    description: data.description,
+    url: `/services/${data.slugKey}/`,
+    startingPriceLkr: data.startingPriceLkr,
+    serviceType: data.primaryKeyword,
+  }),
+  buildFaqSchema(data.faqs),
+];
+---
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  canonicalPath={`/services/${data.slugKey}/`}
+  ogImage={`/og/services-${data.slugKey}.png`}
+  whatsappMessage={data.whatsappPrefill}
+  schema={schemas}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="badge">{data.priceUnit} {formatLkr(data.startingPriceLkr)} &bull; {data.turnaround}</span>
+      <h1 style="margin-top:12px;">{data.title}</h1>
+      <p class="section-lead" style="max-width:68ch;">{data.heroSummary}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;">
+        <a class="btn btn-primary" href={`/contact/?service=${encodeURIComponent(data.title)}`}>Request Quote Online</a>
+        <a class="btn btn-wa" href={buildWhatsAppUrl(data.whatsappPrefill)} target="_blank" rel="noopener noreferrer" data-track="whatsapp-click">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <div class="prose">
+        <Content />
+
+        <h2>Technical Specifications</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>Options &amp; Standards</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.specs.map((spec) => (
+                <tr>
+                  <td><strong>{spec.label}</strong></td>
+                  <td>{spec.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Starting Price Guide (LKR)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Package / Option</th>
+                <th>Included Details</th>
+                <th>Turnaround</th>
+                <th>Rate (LKR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.pricingTiers.map((tier) => (
+                <tr>
+                  <td><strong>{tier.tier}</strong></td>
+                  <td>{tier.details}</td>
+                  <td>{tier.turnaround}</td>
+                  <td><strong>{tier.priceLkr}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Our 4-Step Production Process</h2>
+        <div class="grid-2" style="margin:20px 0;">
+          {ORDER_STEPS.map((s) => (
+            <div class="step-card">
+              <span class="step-num">{s.step}</span>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list" style="margin-top:16px;">
+          {data.faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <div class="faq-answer">{faq.answer}</div>
+            </details>
+          ))}
+        </div>
+
+        {relatedGuides.length > 0 && (
+          <>
+            <h2>Helpful Preparation Guides</h2>
+            <div class="grid-2" style="margin-top:16px;">
+              {relatedGuides.map((guide) => (
+                <article class="card">
+                  <span class="badge" style="width:fit-content;">{guide.data.category}</span>
+                  <h3><a href={`/guides/${guide.id}/`}>{guide.data.title}</a></h3>
+                  <p style="font-size:0.88rem;margin-bottom:0;">{guide.data.description}</p>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      <aside class="article-sidebar" aria-label="Quick Quote Card">
+        <div class="card">
+          <span class="section-tag">Instant Estimate</span>
+          <h2 style="font-size:1.25rem;margin-bottom:8px;">Order {data.title}</h2>
+          <p style="font-size:0.9rem;">
+            <strong>{data.priceUnit}:</strong> {formatLkr(data.startingPriceLkr)}<br />
+            <strong>Turnaround:</strong> {data.turnaround}<br />
+            <strong>Delivery:</strong> Kataragama pickup or 1–3 day Sri Lanka courier
+          </p>
+          <div style="display:grid;gap:10px;margin-top:8px;">
+            <a class="btn btn-primary" href={`/contact/?service=${encodeURIComponent(data.title)}`}>Get a Custom Quote</a>
+            <a class="btn btn-wa" href={buildWhatsAppUrl(data.whatsappPrefill)} target="_blank" rel="noopener noreferrer" data-track="whatsapp-click">WhatsApp File &amp; Quote</a>
+            <a class="btn btn-outline" href="/tools/">Try Free Print Tools</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;font-size:1rem;">Service Areas</h3>
+          <p style="font-size:0.86rem;margin-bottom:10px;">Available walk-in at Kataragama and delivered island-wide:</p>
+          <ul class="card-list" style="margin-bottom:0;">
+            <li><a href="/locations/kataragama/">Kataragama Studio</a></li>
+            <li><a href="/locations/tissamaharama/">Tissamaharama &amp; Yala</a></li>
+            <li><a href="/locations/wellawaya/">Wellawaya</a></li>
+            <li><a href="/locations/monaragala/">Monaragala</a></li>
+            <li><a href="/locations/hambantota/">Hambantota</a></li>
+            <li><a href="/locations/colombo-islandwide/">Colombo &amp; Island-Wide</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

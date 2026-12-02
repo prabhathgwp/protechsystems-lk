@@ -1,0 +1,28 @@
+{
+  "name": "protechsystems-lk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "build:no-ads": "node -e \"process.env.ADS='off'; import('node:child_process').then(m => { m.execSync('npx astro build && node scripts/postbuild.mjs', { stdio: 'inherit', env: { ...process.env, ADS: 'off' } }); })\"",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:html": "html-validate \"dist/**/*.html\"",
+    "validate:schema": "node scripts/validate-jsonld.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.5.4",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "html-validate": "^9.4.0",
+    "pagefind": "^1.3.0",
+    "typescript": "^5.8.2"
+  }
+}

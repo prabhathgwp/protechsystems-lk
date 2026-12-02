@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+
+const locations = (await getCollection('locations')).sort((a, b) =>
+  a.data.isPrimaryStudio ? -1 : b.data.isPrimaryStudio ? 1 : a.data.city.localeCompare(b.data.city)
+);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Service Locations', url: '/locations/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema(
+    locations.map((loc) => ({ name: `PRO TECH SOLUTIONS — ${loc.data.city}`, url: `/locations/${loc.id}/` })),
+    'PRO TECH SOLUTIONS Service Areas in Sri Lanka'
+  ),
+];
+---
+<BaseLayout
+  title="Service Locations Across Sri Lanka | PRO TECH SOLUTIONS"
+  description="Walk-in print studio & IT workshop in Kataragama serving Tissamaharama, Wellawaya, Monaragala, Hambantota, Ratnapura, Colombo & island-wide courier."
+  canonicalPath="/locations/"
+  ogImage="/og/locations.png"
+  schema={schemas}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Local Studio &amp; Island-Wide Courier</span>
+      <h1>Serving Kataragama &amp; Every District in Sri Lanka</h1>
+      <p class="section-lead">
+        Visit our primary studio at No. 8, Pussadewa Road, Kataragama, schedule regional IT support across Uva and Southern towns, or order online with moisture-sealed 1–3 working-day nationwide courier delivery.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {locations.map((loc) => (
+          <article class="card">
+            <div>
+              <span class="badge">{loc.data.isPrimaryStudio ? 'Primary Studio' : loc.data.province}</span>
+            </div>
+            <h3><a href={`/locations/${loc.id}/`}>{loc.data.city}</a></h3>
+            <p style="font-size:0.88rem;">{loc.data.description}</p>
+            <ul class="card-list">
+              <li>{loc.data.deliveryWindow}</li>
+              <li>{loc.data.serviceMode}</li>
+            </ul>
+            <div class="card-footer">
+              <span class="price-note">{loc.data.district}</span>
+              <a class="btn btn-outline btn-sm" href={`/locations/${loc.id}/`}>Area Details</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+
+const categories = ['All', ...Array.from(new Set(guides.map((g) => g.data.category)))];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Print & IT Guides', url: '/guides/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema(
+    guides.map((g) => ({ name: g.data.title, url: `/guides/${g.id}/` })),
+    'PRO TECH SOLUTIONS Print & IT Knowledge Hub'
+  ),
+];
+---
+<BaseLayout
+  title="Print Preparation & IT Maintenance Guides | PRO TECH"
+  description="12 original, practical guides on print-ready PDFs, thesis binding, paper GSM, waterproof school stickers, photo framing, sublimation mugs, backups & office Wi-Fi."
+  canonicalPath="/guides/"
+  ogImage="/og/guides.png"
+  schema={schemas}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Knowledge Hub</span>
+      <h1>Print Preparation &amp; IT Care Guides</h1>
+      <p class="section-lead">
+        Actionable technical guides written from day-to-day commercial print press and IT workshop experience in Sri Lanka. Filter by topic or search across all articles.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter guides by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class="filter-pill"
+            data-guide-filter={cat}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+        <a class="btn btn-outline btn-sm" href="/search/" style="margin-left:auto;">Search Guides</a>
+      </div>
+
+      <div class="grid-3" data-guides-grid>
+        {guides.map((guide) => (
+          <article class="card" data-guide-card data-category={guide.data.category}>
+            <div><span class="badge">{guide.data.category}</span></div>
+            <h3><a href={`/guides/${guide.id}/`}>{guide.data.title}</a></h3>
+            <p>{guide.data.description}</p>
+            <div class="card-footer">
+              <span class="price-note">{guide.data.readTime} &bull; Updated {guide.data.updatedDate}</span>
+              <a class="btn btn-outline btn-sm" href={`/guides/${guide.id}/`}>Read</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var pills = document.querySelectorAll('[data-guide-filter]');
+      var cards = document.querySelectorAll('[data-guide-card]');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var selected = pill.getAttribute('data-guide-filter');
+          pills.forEach(function (p) { p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'); });
+          cards.forEach(function (card) {
+            var match = selected === 'All' || card.getAttribute('data-category') === selected;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

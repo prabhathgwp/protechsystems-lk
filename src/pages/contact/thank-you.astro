@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site.config';
+---
+<BaseLayout
+  title="Thank You — Quote Request Received | PRO TECH SOLUTIONS"
+  description="Your printing or IT service quote request has been received by PRO TECH SOLUTIONS."
+  canonicalPath="/contact/thank-you/"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="section" style="min-height:68vh;display:flex;align-items:center;">
+    <div class="container" style="max-width:640px;text-align:center;">
+      <span class="badge">Request Sent</span>
+      <h1 style="margin-top:14px;">Thank You for Contacting {SITE.brandName}</h1>
+      <p class="section-lead" style="margin-bottom:24px;">
+        We have received your quote specifications and will reply promptly during business hours with a clear LKR quote and turnaround schedule. If you need to share a large PDF or original photo now, attach it as a <strong>Document</strong> on WhatsApp.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+        <a class="btn btn-primary" href="/">Return Home</a>
+        <a class="btn btn-wa" href={buildWhatsAppUrl('Hi PRO TECH SOLUTIONS, I just submitted a quote form and want to share my print files.')} target="_blank" rel="noopener noreferrer">Send Print Files on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

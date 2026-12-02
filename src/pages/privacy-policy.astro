@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site.config';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Privacy Policy', url: '/privacy-policy/' },
+];
+---
+<BaseLayout
+  title="Privacy Policy | PRO TECH SOLUTIONS"
+  description="Privacy Policy for PRO TECH SOLUTIONS (protechsystems.lk): customer data, print file confidentiality, cookies, Google AdSense, DoubleClick & GA4 opt-outs."
+  canonicalPath="/privacy-policy/"
+  ogImage="/og/privacy-policy.png"
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Legal &amp; Compliance</span>
+      <h1>Privacy Policy</h1>
+      <p class="section-lead">Effective Date: December 2, 2026 &mdash; {SITE.brandName} ({SITE.domain})</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p>
+        {SITE.brandName} ("we", "our", or "us") respects your privacy and is committed to protecting personal information shared when visiting <strong>{SITE.siteUrl}</strong> or ordering printing and IT services from our Kataragama studio.
+      </p>
+
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Contact &amp; Delivery Information:</strong> Name, phone/WhatsApp number, email address, delivery city, and project specifications voluntarily provided when requesting a quote or placing an order.</li>
+        <li><strong>Print Artwork &amp; Documents:</strong> PDFs, manuscripts, photographs, and school label text sent via email or WhatsApp solely for pre-press checking and order production.</li>
+        <li><strong>Technical &amp; Usage Information:</strong> Non-identifying browser type, device screen category, and aggregated page metrics collected only in accordance with your cookie preferences.</li>
+      </ul>
+
+      <h2>2. How We Use Your Information</h2>
+      <ul>
+        <li>To inspect print files, prepare accurate LKR quotes, produce custom orders, and arrange courier delivery across Sri Lanka.</li>
+        <li>To respond to computer, printer, and Wi-Fi technical support inquiries.</li>
+        <li>To improve website speed, accessibility, and helpful print/IT guides.</li>
+      </ul>
+
+      <h2>3. Print File Confidentiality</h2>
+      <p>
+        Customer books, theses, personal photographs, business records, and school sticker lists are used strictly to fulfill your requested print job. We never sell, publish, or share private customer files with third parties. You may request permanent deletion of your submitted print files immediately after order delivery.
+      </p>
+
+      <h2>4. Cookies, Google AdSense, DoubleClick &amp; Third-Party Vendors</h2>
+      <p>
+        Our website uses essential browser storage to remember your Dark/Light theme and consent choices. On our educational Guides and Free Tools pages (when advertising is enabled), third-party vendors, including <strong>Google (Google AdSense and DoubleClick)</strong>, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.
+      </p>
+      <ul>
+        <li>Google's use of advertising cookies (including the DoubleClick / Google ad cookie) enables Google and its partners to serve ads to visitors based on their visit to <strong>{SITE.domain}</strong> and/or other sites on the internet.</li>
+        <li>Where required by regional law (including the EEA and UK), we implement <strong>Google Consent Mode v2</strong> with ad and analytics storage defaulting to denied until you explicitly accept via our cookie preference controls.</li>
+        <li>You may opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
+        <li>You may also opt out of third-party vendor use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
+        <li>You can update or revoke your consent on this site at any time using the <em>Manage cookie preferences</em> link in our footer, or read our full <a href="/cookie-policy/">Cookie Policy</a>.</li>
+      </ul>
+
+      <h2>5. Analytics (Google Analytics 4 &amp; Privacy Analytics)</h2>
+      <p>
+        If Google Analytics 4 is enabled and you grant analytics consent, aggregated traffic data (such as popular guides, tool usage, and quote button clicks) is used to improve site content. IP anonymization is enabled and no personally identifiable print files are ever transmitted to analytics platforms.
+      </p>
+
+      <h2>6. Data Security &amp; Your Privacy Rights</h2>
+      <p>
+        We apply sensible administrative and technical safeguards to protect customer inquiries and records. You have the right to request access to, correction of, or deletion of personal information we hold about you.
+      </p>
+
+      <h2>7. Privacy &amp; Data Contact</h2>
+      <p>
+        For any privacy questions, cookie inquiries, or data deletion requests, contact:<br />
+        <strong>{SITE.brandName}</strong><br />
+        {SITE.address.full}<br />
+        Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

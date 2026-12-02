@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, SERVICES, formatLkr, buildWhatsAppUrl } from '../../config/site.config';
+import { buildLocalBusinessSchema } from '../../lib/seo';
+
+// TODO: Have a native Sinhala speaker review and refine all translated copy below.
+
+const alternates = [
+  { hreflang: 'en', href: '/' },
+  { hreflang: 'si', href: '/si/' },
+  { hreflang: 'ta', href: '/ta/' },
+  { hreflang: 'x-default', href: '/' },
+];
+---
+<BaseLayout
+  title="PRO TECH SOLUTIONS | මුද්‍රණ සහ තොරතුරු තාක්ෂණ සේවා ශ්‍රී ලංකාව"
+  description="කතරගම සහ දිවයින පුරා පොත් මුද්‍රණය, පාසල් නාම ස්ටිකර්, ඡායාරූප රාමු කිරීම, මග් මුද්‍රණය සහ පරිගණක IT සේවා — PRO TECH SOLUTIONS."
+  canonicalPath="/si/"
+  ogImage="/og/home.png"
+  locale="si"
+  alternates={alternates}
+  schema={buildLocalBusinessSchema()}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          කතරගම සහ දිවයින පුරා විශ්වාසදායක මුද්‍රණ සහ IT සේවා
+        </div>
+        <h1>නිවැරදි <span class="text-primary">මුද්‍රණ සේවා</span>, අභිරුචි නිර්මාණ සහ විශ්වාසදායක IT විසඳුම්.</h1>
+        <p class="hero-lead">
+          {/* TODO: Native Sinhala review recommended */}
+          පොත් මුද්‍රණය හා බයින්ඩින්, ජලයට ඔරොත්තු දෙන පාසල් නාම ස්ටිකර්, ඡායාරූප රාමු කිරීම, කස්ටම් මග්, ව්‍යාපාරික කාඩ්පත් සහ පරිගණක/ප්‍රින්ටර් අලුත්වැඩියා සේවා PRO TECH SOLUTIONS වෙතින් දිවයින පුරා කුරියර් පහසුකම් සහිතව.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/si/services/">සේවාවන් සහ මිල ගණන්</a>
+          <a class="btn btn-wa" href={buildWhatsAppUrl('ආයුබෝවන් PRO TECH SOLUTIONS, මට මුද්‍රණ/IT සේවාවක් සඳහා මිල ගණන් අවශ්‍යයි.')} target="_blank" rel="noopener noreferrer">WhatsApp මගින් අමතන්න</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-value">100%</span>
+            <span class="stat-label">ඉහළ වර්ණ ගුණාත්මකභාවය</span>
+          </div>
+          <div>
+            <span class="stat-value">පැය 24&ndash;48</span>
+            <span class="stat-label">වේගවත් සේවාව</span>
+          </div>
+          <div>
+            <span class="stat-value">දිවයින පුරා</span>
+            <span class="stat-label">කුරියර් සහ කතරගම අලෙවිසැල</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="ප්‍රධාන සේවාවන්">
+        <div class="cmyk-bar" aria-hidden="true">
+          <span class="cmyk-c"></span><span class="cmyk-m"></span><span class="cmyk-y"></span><span class="cmyk-k"></span>
+        </div>
+        <h2 class="panel-title">ප්‍රධාන සේවාවන් (ආරම්භක මිල)</h2>
+        <p class="panel-sub">{SITE.address.full}</p>
+        <div class="spec-list">
+          {SERVICES.slice(0, 4).map((s) => (
+            <div class="spec-item">
+              <span class={`spec-icon icon-${s.iconColor}`} aria-hidden="true">{s.code}</span>
+              <div>
+                <h3><a href={`/services/${s.slug}/`} style="color:#ffffff;">{s.name}</a></h3>
+                <p>{formatLkr(s.startingPriceLkr)} සිට &bull; {s.turnaround}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>ඔබේ ඇණවුම සඳහා මිල ගණන් ලබා ගන්න</h2>
+          <p>WhatsApp හෝ සම්බන්ධතා පෝරමය හරහා ඔබේ ගොනු එවා නොමිලේ පෙර-මුද්‍රණ පරීක්ෂාවක් සහ LKR මිල ගණනක් ලබා ගන්න.</p>
+        </div>
+        <a class="btn btn-white" href="/si/contact/">සම්බන්ධ වන්න</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

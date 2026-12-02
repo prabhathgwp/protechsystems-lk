@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SERVICES, formatLkr } from '../../config/site.config';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+// TODO: Have a native Sinhala speaker review and refine all translated copy below.
+
+const alternates = [
+  { hreflang: 'en', href: '/services/' },
+  { hreflang: 'si', href: '/si/services/' },
+  { hreflang: 'ta', href: '/ta/services/' },
+  { hreflang: 'x-default', href: '/services/' },
+];
+
+const breadcrumbs = [
+  { name: 'මුල් පිටුව', url: '/si/' },
+  { name: 'සේවාවන් සහ මිල ගණන්', url: '/si/services/' },
+];
+
+const siNames: Record<string, string> = {
+  'book-printing-binding': 'පොත් මුද්‍රණය සහ තීසිස් බයින්ඩින්',
+  'school-name-stickers': 'ජලයට ඔරොත්තු දෙන පාසල් නාම ස්ටිකර්',
+  'photo-framing-canvas': 'ඡායාරූප රාමු කිරීම සහ කැන්වස් මුද්‍රණය',
+  'custom-mugs-gifts': 'කස්ටම් මග් සහ ආයතනික ත්‍යාග',
+  'commercial-printing-design': 'ව්‍යාපාරික කාඩ්පත්, අත්පත්‍රිකා සහ ග්‍රැෆික් නිර්මාණ',
+  'it-support': 'පරිගණක, ප්‍රින්ටර් අලුත්වැඩියා සහ IT සේවා',
+};
+---
+<BaseLayout
+  title="මුද්‍රණ සහ IT සේවාවන් (LKR මිල ගණන්) | PRO TECH SOLUTIONS"
+  description="PRO TECH SOLUTIONS හි පොත් මුද්‍රණය, පාසල් නාම ස්ටිකර්, ඡායාරූප රාමු, මග් මුද්‍රණය සහ IT සේවා සඳහා ආරම්භක LKR මිල ගණන්."
+  canonicalPath="/si/services/"
+  ogImage="/og/services.png"
+  locale="si"
+  alternates={alternates}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">සේවා නාමාවලිය</span>
+      <h1>මුද්‍රණ සහ තොරතුරු තාක්ෂණ සේවාවන්</h1>
+      <p class="section-lead">සියලුම සේවාවන් සඳහා විනිවිද පෙනෙන ශ්‍රී ලංකා රුපියල් (LKR) ආරම්භක මිල ගණන් සහ දිවයින පුරා කුරියර් සේවාව.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {SERVICES.map((service) => (
+          <article class="card">
+            <span class={`spec-icon icon-${service.iconColor}`} aria-hidden="true">{service.code}</span>
+            <h3><a href={`/services/${service.slug}/`}>{siNames[service.slug] ?? service.name}</a></h3>
+            <p>{service.tagline}</p>
+            <div class="card-footer">
+              <div>
+                <span class="price-note">ආරම්භක මිල</span>
+                <span class="price-tag">{formatLkr(service.startingPriceLkr)}</span>
+              </div>
+              <a class="btn btn-outline btn-sm" href={`/services/${service.slug}/`}>විස්තර (EN)</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

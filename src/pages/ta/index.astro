@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, SERVICES, formatLkr, buildWhatsAppUrl } from '../../config/site.config';
+import { buildLocalBusinessSchema } from '../../lib/seo';
+
+// TODO: Have a native Tamil speaker review and refine all translated copy below.
+
+const alternates = [
+  { hreflang: 'en', href: '/' },
+  { hreflang: 'si', href: '/si/' },
+  { hreflang: 'ta', href: '/ta/' },
+  { hreflang: 'x-default', href: '/' },
+];
+---
+<BaseLayout
+  title="PRO TECH SOLUTIONS | அச்சு மற்றும் IT சேவைகள் இலங்கை"
+  description="கதிர்காமம் மற்றும் இலங்கை முழுவதும் புத்தக அச்சு, நீர்ப்புகா பள்ளி பெயர் ஸ்டிக்கர்கள், புகைப்பட பிரேமிங், மக் அச்சு மற்றும் IT சேவைகள்."
+  canonicalPath="/ta/"
+  ogImage="/og/home.png"
+  locale="ta"
+  alternates={alternates}
+  schema={buildLocalBusinessSchema()}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          கதிர்காமம் &amp; இலங்கை முழுவதும் நம்பகமான அச்சு மற்றும் IT சேவை
+        </div>
+        <h1>துல்லியமான <span class="text-primary">அச்சு சேவைகள்</span>, தனிப்பயன் உருவாக்கம் &amp; நம்பகமான IT தீர்வுகள்.</h1>
+        <p class="hero-lead">
+          {/* TODO: Native Tamil review recommended */}
+          புத்தக அச்சு மற்றும் பைண்டிங், நீர்ப்புகா பள்ளி பெயர் ஸ்டிக்கர்கள், புகைப்பட பிரேமிங், தனிப்பயன் மக் அச்சு, வணிக அட்டைகள் மற்றும் கணினி/பிரிண்டர் பழுதுபார்க்கும் சேவைகள் PRO TECH SOLUTIONS மூலம் இலங்கை முழுவதும் கூரியர் வசதியுடன்.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/ta/services/">சேவைகள் &amp; விலைகள்</a>
+          <a class="btn btn-wa" href={buildWhatsAppUrl('வணக்கம் PRO TECH SOLUTIONS, எனக்கு அச்சு/IT சேவைக்கான விலை விபரம் தேவை.')} target="_blank" rel="noopener noreferrer">WhatsApp மூலம் தொடர்பு</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-value">100%</span>
+            <span class="stat-label">தரமான வண்ண அச்சு</span>
+          </div>
+          <div>
+            <span class="stat-value">24&ndash;48 மணி</span>
+            <span class="stat-label">விரைவான தயாரிப்பு</span>
+          </div>
+          <div>
+            <span class="stat-value">நாடு முழுவதும்</span>
+            <span class="stat-label">கூரியர் &amp; நேரடி சேவை</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="முக்கிய சேவைகள்">
+        <div class="cmyk-bar" aria-hidden="true">
+          <span class="cmyk-c"></span><span class="cmyk-m"></span><span class="cmyk-y"></span><span class="cmyk-k"></span>
+        </div>
+        <h2 class="panel-title">முக்கிய சேவைகள் (ஆரம்ப விலை)</h2>
+        <p class="panel-sub">{SITE.address.full}</p>
+        <div class="spec-list">
+          {SERVICES.slice(0, 4).map((s) => (
+            <div class="spec-item">
+              <span class={`spec-icon icon-${s.iconColor}`} aria-hidden="true">{s.code}</span>
+              <div>
+                <h3><a href={`/services/${s.slug}/`} style="color:#ffffff;">{s.name}</a></h3>
+                <p>{formatLkr(s.startingPriceLkr)} முதல் &bull; {s.turnaround}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>உங்கள் ஆர்டருக்கான விலை விபரம் பெறுங்கள்</h2>
+          <p>WhatsApp அல்லது தொடர்புப் படிவம் மூலம் கோப்புகளை அனுப்பி இலவச அச்சு-முன் சரிபார்ப்பு மற்றும் LKR விலையைப் பெறுங்கள்.</p>
+        </div>
+        <a class="btn btn-white" href="/ta/contact/">தொடர்பு கொள்ள</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

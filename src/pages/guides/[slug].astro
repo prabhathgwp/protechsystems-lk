@@ -1,0 +1,175 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import logoImg from '../../assets/logo.jpg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SERVICES, formatLkr } from '../../config/site.config';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+
+const allGuides = await getCollection('guides');
+const relatedGuides = allGuides
+  .filter((g) => g.id !== entry.id && (data.relatedGuideSlugs.includes(g.id) || g.data.category === data.category))
+  .slice(0, 3);
+
+const relatedService = SERVICES.find((s) => s.slug === data.relatedServiceSlug) ?? SERVICES[0];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Guides', url: '/guides/' },
+  { name: data.title, url: `/guides/${entry.id}/` },
+];
+
+const schemas: Array<Record<string, unknown>> = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildArticleSchema({
+    headline: data.title,
+    description: data.description,
+    url: `/guides/${entry.id}/`,
+    image: `/og/guides-${entry.id}.png`,
+    publishedDate: data.publishedDate,
+    updatedDate: data.updatedDate,
+    author: data.author,
+  }),
+];
+
+if (data.faqs.length > 0) {
+  schemas.push(buildFaqSchema(data.faqs));
+}
+---
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  canonicalPath={`/guides/${entry.id}/`}
+  ogImage={`/og/guides-${entry.id}.png`}
+  ogType="article"
+  enableAds={true}
+  whatsappMessage={`Hi PRO TECH SOLUTIONS, I just read your guide "${data.title}" and have a question.`}
+  schema={schemas}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="badge">{data.category}</span>
+      <h1 style="margin-top:12px;">{data.title}</h1>
+      <p class="section-lead" style="max-width:70ch;">{data.description}</p>
+      <div class="article-meta">
+        <span>By {data.author}</span>
+        <span>&bull;</span>
+        <span>Published: <time datetime={data.publishedDate}>{data.publishedDate}</time></span>
+        <span>&bull;</span>
+        <span>Last updated: <time datetime={data.updatedDate}>{data.updatedDate}</time></span>
+        <span>&bull;</span>
+        <span>{data.readTime}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="prose">
+        <AdSlot slot="articleTop" variant="banner" />
+
+        <Content />
+
+        <AdSlot slot="articleMid" variant="rect" />
+
+        {data.faqs.length > 0 && (
+          <section aria-labelledby="guide-faq-heading">
+            <h2 id="guide-faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-list" style="margin-top:14px;">
+              {data.faqs.map((faq) => (
+                <details class="faq-item">
+                  <summary>{faq.question}</summary>
+                  <div class="faq-answer">{faq.answer}</div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div class="author-box">
+          <Picture
+            src={logoImg}
+            widths={[52, 104]}
+            sizes="52px"
+            formats={['avif', 'webp']}
+            fallbackFormat="jpeg"
+            alt="PRO TECH SOLUTIONS"
+            width={52}
+            height={52}
+            loading="lazy"
+          />
+          <div>
+            <strong style="display:block;font-size:0.96rem;">{data.author}</strong>
+            <span style="display:block;font-size:0.84rem;color:var(--ink-subtle);margin-bottom:4px;">{data.authorRole}</span>
+            <p style="margin:0;font-size:0.86rem;">
+              Written by our hands-on print production and IT technicians at No. 8, Pussadewa Road, Kataragama, Sri Lanka.
+            </p>
+          </div>
+        </div>
+
+        <AdSlot slot="articleEnd" variant="banner" />
+
+        <section aria-labelledby="related-service-heading" style="margin-top:32px;">
+          <div class="card">
+            <span class="section-tag">Related Service</span>
+            <h2 id="related-service-heading" style="font-size:1.3rem;margin-top:4px;">{relatedService.name}</h2>
+            <p>{relatedService.tagline}</p>
+            <div class="card-footer">
+              <div>
+                <span class="price-note">{relatedService.priceUnitLabel}</span>
+                <span class="price-tag">{formatLkr(relatedService.startingPriceLkr)}</span>
+              </div>
+              <a class="btn btn-primary btn-sm" href={`/services/${relatedService.slug}/`}>Explore Service &amp; Pricing</a>
+            </div>
+          </div>
+        </section>
+
+        {relatedGuides.length > 0 && (
+          <section aria-labelledby="related-guides-heading" style="margin-top:40px;">
+            <h2 id="related-guides-heading">Related Print &amp; IT Guides</h2>
+            <div class="grid-3" style="margin-top:16px;">
+              {relatedGuides.map((rg) => (
+                <article class="card">
+                  <span class="badge" style="width:fit-content;">{rg.data.category}</span>
+                  <h3 style="font-size:0.98rem;"><a href={`/guides/${rg.id}/`}>{rg.data.title}</a></h3>
+                  <p style="font-size:0.84rem;margin-bottom:0;">{rg.data.readTime}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </article>
+
+      <aside class="article-sidebar" aria-label="Guide Resources & Related Tools">
+        <div class="card">
+          <span class="section-tag">Free Interactive Tools</span>
+          <h2 style="font-size:1.15rem;margin-bottom:10px;">Prepare Your Order</h2>
+          <ul class="card-list" style="margin-bottom:16px;">
+            <li><a href="/tools/print-cost-estimator/">Print Cost Estimator (LKR)</a></li>
+            <li><a href="/tools/sticker-pack-calculator/">Sticker Pack Calculator</a></li>
+            <li><a href="/tools/photo-frame-size-helper/">Photo Frame Size Helper</a></li>
+            <li><a href="/tools/pdf-print-readiness-checklist/">PDF Print Checklist</a></li>
+          </ul>
+          <a class="btn btn-outline btn-sm" href="/contact/">Ask Our Studio</a>
+        </div>
+
+        <AdSlot slot="articleSidebar" variant="sidebar" />
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,4 @@
+Contact: mailto:info@protechsystems.lk
+Canonical: https://protechsystems.lk/.well-known/security.txt
+Preferred-Languages: en, si, ta
+Expires: 2028-12-01T00:00:00.000Z

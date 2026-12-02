@@ -1,0 +1,52 @@
+name: Quality, Accessibility & Lighthouse CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site with ads disabled (ADS=off)
+        env:
+          ADS: "off"
+        run: npm run build
+
+      - name: Validate JSON-LD structured data
+        run: npm run validate:schema
+
+      - name: Validate HTML output
+        run: npm run validate:html
+
+      - name: Check internal and external links (lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --root-dir dist --exclude-path dist/pagefind "dist/**/*.html"
+          fail: true
+
+      - name: Run Lighthouse CI (Performance >=95, A11y 100, BP >=95, SEO 100)
+        run: npx --yes @lhci/cli@0.14.0 autorun
+
+      - name: Run Pa11y + axe-core accessibility audit
+        run: |
+          npx astro preview --port 4321 &
+          SERVER_PID=$!
+          sleep 3
+          npx --yes pa11y-ci --config .pa11yci.json
+          npx --yes @axe-core/cli http://127.0.0.1:4321/ http://127.0.0.1:4321/services/ http://127.0.0.1:4321/guides/ http://127.0.0.1:4321/contact/ --exit
+          kill $SERVER_PID || true

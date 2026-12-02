@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE, SERVICES, ORDER_STEPS, formatLkr, buildWhatsAppUrl } from '../../config/site.config';
+import { buildBreadcrumbSchema, buildServicesListSchema } from '../../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services & Pricing', url: '/services/' },
+];
+
+const alternates = [
+  { hreflang: 'en', href: '/services/' },
+  { hreflang: 'si', href: '/si/services/' },
+  { hreflang: 'ta', href: '/ta/services/' },
+  { hreflang: 'x-default', href: '/services/' },
+];
+---
+<BaseLayout
+  title="Printing & IT Services in Sri Lanka (LKR Pricing) | PRO TECH"
+  description="Explore transparent LKR starting prices for book printing & binding, waterproof school name stickers, photo framing, sublimation mugs, commercial print & IT support."
+  canonicalPath="/services/"
+  ogImage="/og/services.png"
+  alternates={alternates}
+  schema={[buildBreadcrumbSchema(breadcrumbs), buildServicesListSchema()]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Print Studio &amp; IT Division</span>
+      <h1>Printing &amp; IT Services in Sri Lanka</h1>
+      <p class="section-lead">
+        Transparent starting rates in Sri Lankan Rupees (LKR). Every print order includes a free human pre-press verification before production begins, with walk-in service in Kataragama and 1–3 working-day island-wide courier.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Offerings</span>
+        <h2>Dedicated Service Catalog</h2>
+        <p class="section-lead">Select a service below for complete paper specifications, LKR pricing tiers, turnaround times, and answers to common questions.</p>
+      </div>
+
+      <div class="grid-3">
+        {SERVICES.map((service) => (
+          <article class="card">
+            <span class={`spec-icon icon-${service.iconColor}`} aria-hidden="true">{service.code}</span>
+            <h3><a href={`/services/${service.slug}/`}>{service.name}</a></h3>
+            <p>{service.tagline}</p>
+            <ul class="card-list">
+              {service.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="card-footer">
+              <div>
+                <span class="price-note">{service.priceUnitLabel}</span>
+                <span class="price-tag">{formatLkr(service.startingPriceLkr)}</span>
+              </div>
+              <a class="btn btn-outline btn-sm" href={`/services/${service.slug}/`}>Full Specs &amp; Rates</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Quick Comparison</span>
+        <h2>Starting Rates &amp; Turnaround Times (LKR)</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Turnaround</th>
+              <th>Starting Rate</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SERVICES.map((service) => (
+              <tr>
+                <td><strong><a href={`/services/${service.slug}/`}>{service.name}</a></strong></td>
+                <td>{service.turnaround}</td>
+                <td><strong>{formatLkr(service.startingPriceLkr)}</strong></td>
+                <td><a href={`/services/${service.slug}/`}>View details &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">How Ordering Works</span>
+        <h2>Four Clear Steps from File to Delivery</h2>
+      </div>
+      <div class="grid-4">
+        {ORDER_STEPS.map((s) => (
+          <div class="step-card">
+            <span class="step-num">{s.step}</span>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Need a Custom or Bulk LKR Quote?</h2>
+          <p>Use our free Print Cost Estimator or send your specifications on WhatsApp for a prompt quote from our Kataragama studio.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a class="btn btn-white" href="/tools/print-cost-estimator/">Estimate Print Cost</a>
+          <a class="btn btn-wa" href={buildWhatsAppUrl('Hi PRO TECH SOLUTIONS, I need a custom printing/IT quote.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp-click">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

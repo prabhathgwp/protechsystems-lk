@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, SERVICES, buildWhatsAppUrl } from '../config/site.config';
+import { buildBreadcrumbSchema, buildLocalBusinessSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Contact & Quote Request', url: '/contact/' },
+];
+
+const alternates = [
+  { hreflang: 'en', href: '/contact/' },
+  { hreflang: 'si', href: '/si/contact/' },
+  { hreflang: 'ta', href: '/ta/contact/' },
+  { hreflang: 'x-default', href: '/contact/' },
+];
+
+const mapEmbedSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE.geo.longitude - 0.015}%2C${SITE.geo.latitude - 0.012}%2C${SITE.geo.longitude + 0.015}%2C${SITE.geo.latitude + 0.012}&layer=mapnik&marker=${SITE.geo.latitude}%2C${SITE.geo.longitude}`;
+---
+<BaseLayout
+  title="Contact & Request a Print or IT Quote | PRO TECH SOLUTIONS"
+  description="Request a fast LKR quote from PRO TECH SOLUTIONS in Kataragama, Sri Lanka. Structured quote form, WhatsApp file transfer, business hours & studio map."
+  canonicalPath="/contact/"
+  ogImage="/og/contact.png"
+  alternates={alternates}
+  schema={[buildBreadcrumbSchema(breadcrumbs), buildLocalBusinessSchema()]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Fast Response &bull; Transparent LKR Quotes</span>
+      <h1>Contact PRO TECH SOLUTIONS</h1>
+      <p class="section-lead">
+        Complete our structured quote builder below to send an email request or generate a ready-to-send WhatsApp message with all your print or IT specifications.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items:start;">
+      <div class="form-card">
+        <h2 style="font-size:1.35rem;margin-bottom:6px;">Structured Quote Builder</h2>
+        <p style="font-size:0.9rem;color:var(--ink-muted);margin:0 0 20px;">
+          Fields marked with * are required. For large print PDFs or uncompressed camera photos, please send files directly via <strong>WhatsApp Document</strong> or email to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> (we do not host public file uploads on this static site).
+        </p>
+
+        <form
+          id="structured-quote-form"
+          data-endpoint={SITE.formEndpoint}
+          data-web3key={SITE.web3FormsAccessKey}
+          data-email={SITE.email}
+          data-wa-number={SITE.whatsappNumber}
+          novalidate
+        >
+          {/* Spam protection: hidden honeypot + render timestamp */}
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="company-website">Leave this blank</label>
+            <input type="text" id="company-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" id="form-loaded-at" name="loaded_at" value="" />
+
+          <fieldset style="border:0;padding:0;margin:0 0 18px;">
+            <legend style="font-weight:800;font-size:0.92rem;color:var(--primary);margin-bottom:12px;">Step 1: Your Contact Details</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="q-name">Full Name *</label>
+                <input type="text" id="q-name" name="name" required autocomplete="name" placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="q-phone">Phone / WhatsApp *</label>
+                <input type="tel" id="q-phone" name="phone" required autocomplete="tel" placeholder="+94 7X XXX XXXX" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="q-email">Email Address *</label>
+                <input type="email" id="q-email" name="email" required autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="q-city">Delivery City / Pickup *</label>
+                <input type="text" id="q-city" name="city" required placeholder="e.g., Kataragama Pickup, Colombo, Tissa" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset style="border:0;padding:0;margin:0 0 18px;">
+            <legend style="font-weight:800;font-size:0.92rem;color:var(--primary);margin-bottom:12px;">Step 2: Print or IT Specifications</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="q-service">Service Needed *</label>
+                <select id="q-service" name="service" required>
+                  {SERVICES.map((s) => (
+                    <option value={s.name}>{s.name}</option>
+                  ))}
+                  <option value="Other Custom Request">Other Custom Request</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="q-qty">Quantity / Pages</label>
+                <input type="text" id="q-qty" name="quantity" placeholder="e.g., 2 copies × 120 pages, or 60 stickers" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="q-size">Size &amp; Finish</label>
+                <input type="text" id="q-size" name="size_finish" placeholder="e.g., A4 Hardcover, 12×18 Teak, 300gsm Matte" />
+              </div>
+              <div class="form-group">
+                <label for="q-deadline">Target Deadline</label>
+                <input type="text" id="q-deadline" name="deadline" placeholder="e.g., This Friday / Flexible" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="q-details">Additional Notes or IT Issue *</label>
+              <textarea id="q-details" name="details" required placeholder="Describe color page counts, child's sticker name/theme, or computer/printer symptoms..."></textarea>
+            </div>
+          </fieldset>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;" data-track="quote-form-submit">
+              Submit Quote Request
+            </button>
+            <button type="button" id="q-wa-btn" class="btn btn-wa" data-track="whatsapp-quote-builder">
+              Send via WhatsApp
+            </button>
+          </div>
+
+          <div id="q-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div style="display:grid;gap:20px;">
+        <div class="card">
+          <h2 style="font-size:1.25rem;margin-bottom:10px;">Direct Studio Details</h2>
+          <p style="margin-bottom:10px;">
+            <strong>{SITE.brandName}</strong><br />
+            {SITE.address.full}
+          </p>
+          <p style="margin-bottom:10px;">
+            <strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+            <strong>Phone / WhatsApp:</strong> <a href={`tel:${SITE.phoneHref}`} data-track="phone-click">{SITE.phoneDisplay}</a>
+          </p>
+          <p style="margin-bottom:14px;font-size:0.88rem;">
+            <strong>Sending Print Files?</strong> Attach original PDFs or camera JPEGs via <em>WhatsApp → Document</em> or email to keep full 300 DPI clarity.
+          </p>
+          <a class="btn btn-wa btn-sm" href={buildWhatsAppUrl('Hi PRO TECH SOLUTIONS, I want to send print files and get a quote.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp-click">
+            Open WhatsApp Chat
+          </a>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.25rem;margin-bottom:10px;">Opening Hours</h2>
+          <ul class="card-list" style="margin-bottom:0;">
+            {SITE.openingHours.map((o) => (
+              <li><strong>{o.label}:</strong>&nbsp;{o.hours}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.25rem;margin-bottom:10px;">Studio Map (Kataragama)</h2>
+          <div class="map-facade" id="map-facade" data-map-src={mapEmbedSrc}>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">
+              <strong>{SITE.address.full}</strong><br />
+              Coordinates: {SITE.geo.latitude}, {SITE.geo.longitude}
+            </p>
+            <button type="button" class="btn btn-outline btn-sm" id="load-map-btn">
+              Load Interactive Map
+            </button>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.brandName + ' ' + SITE.address.full)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="font-size:0.84rem;"
+            >
+              Open in Google Maps &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('structured-quote-form');
+      var statusEl = document.getElementById('q-status');
+      var waBtn = document.getElementById('q-wa-btn');
+      var loadedInput = document.getElementById('form-loaded-at');
+      var loadedAt = Date.now();
+      if (loadedInput) loadedInput.value = String(loadedAt);
+
+      // Prefill service/city from URL query params
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var svc = params.get('service');
+        var city = params.get('city');
+        if (svc && document.getElementById('q-service')) {
+          var sel = document.getElementById('q-service');
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value.toLowerCase().indexOf(svc.toLowerCase().slice(0, 12)) !== -1) {
+              sel.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        if (city && document.getElementById('q-city')) {
+          document.getElementById('q-city').value = city;
+        }
+      } catch (e) {}
+
+      function collectFields() {
+        return {
+          name: (document.getElementById('q-name').value || '').trim(),
+          phone: (document.getElementById('q-phone').value || '').trim(),
+          email: (document.getElementById('q-email').value || '').trim(),
+          city: (document.getElementById('q-city').value || '').trim(),
+          service: (document.getElementById('q-service').value || '').trim(),
+          quantity: (document.getElementById('q-qty').value || '').trim(),
+          sizeFinish: (document.getElementById('q-size').value || '').trim(),
+          deadline: (document.getElementById('q-deadline').value || '').trim(),
+          details: (document.getElementById('q-details').value || '').trim(),
+          honeypot: (document.getElementById('company-website').value || '').trim(),
+        };
+      }
+
+      function formatSummary(d) {
+        return [
+          'Quote Request - PRO TECH SOLUTIONS',
+          'Name: ' + d.name,
+          'Phone/WhatsApp: ' + d.phone,
+          'Email: ' + d.email,
+          'Delivery City / Pickup: ' + d.city,
+          'Service: ' + d.service,
+          d.quantity ? 'Quantity / Pages: ' + d.quantity : '',
+          d.sizeFinish ? 'Size & Finish: ' + d.sizeFinish : '',
+          d.deadline ? 'Target Deadline: ' + d.deadline : '',
+          'Details:\n' + d.details,
+        ].filter(Boolean).join('\n');
+      }
+
+      function showStatus(msg, isError) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.className = 'form-status ' + (isError ? 'err' : 'ok');
+      }
+
+      function validate(d) {
+        if (d.honeypot) return 'Submission rejected.';
+        if (Date.now() - loadedAt < 1500) return 'Please wait a moment before submitting.';
+        if (!d.name || !d.phone || !d.email || !d.city || !d.details) {
+          return 'Please fill in all required fields marked with *.';
+        }
+        if (d.email.indexOf('@') === -1 || d.email.indexOf('.') === -1) {
+          return 'Please enter a valid email address.';
+        }
+        return '';
+      }
+
+      if (waBtn && form) {
+        waBtn.addEventListener('click', function () {
+          var d = collectFields();
+          var err = validate(d);
+          if (err) { showStatus(err, true); return; }
+          var waNum = form.getAttribute('data-wa-number') || '94700000000';
+          var url = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(formatSummary(d));
+          showStatus('Opening WhatsApp with your structured quote summary...', false);
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var d = collectFields();
+          var err = validate(d);
+          if (err) { showStatus(err, true); return; }
+
+          var endpoint = form.getAttribute('data-endpoint');
+          var web3Key = form.getAttribute('data-web3key');
+          var targetEmail = form.getAttribute('data-email') || 'info@protechsystems.lk';
+
+          if (endpoint) {
+            showStatus('Sending your quote request...', false);
+            var payload = {
+              name: d.name,
+              email: d.email,
+              phone: d.phone,
+              city: d.city,
+              service: d.service,
+              quantity: d.quantity,
+              size_finish: d.sizeFinish,
+              deadline: d.deadline,
+              message: d.details,
+            };
+            if (web3Key) payload.access_key = web3Key;
+
+            fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload),
+            })
+              .then(function (r) {
+                if (!r.ok) throw new Error('Network error');
+                window.location.href = '/contact/thank-you/';
+              })
+              .catch(function () {
+                showStatus('Direct form submission unavailable; opening your email client as backup.', false);
+                window.location.href = 'mailto:' + targetEmail + '?subject=' + encodeURIComponent('Quote Request: ' + d.service + ' - ' + d.name) + '&body=' + encodeURIComponent(formatSummary(d));
+              });
+          } else {
+            showStatus('Opening your email draft to ' + targetEmail + ' with all your project specifications.', false);
+            window.location.href = 'mailto:' + targetEmail + '?subject=' + encodeURIComponent('Quote Request: ' + d.service + ' - ' + d.name) + '&body=' + encodeURIComponent(formatSummary(d));
+          }
+        });
+      }
+
+      // Click-to-load Map Facade (zero third-party iframe cost on initial load)
+      var mapBtn = document.getElementById('load-map-btn');
+      var mapFacade = document.getElementById('map-facade');
+      if (mapBtn && mapFacade) {
+        mapBtn.addEventListener('click', function () {
+          var src = mapFacade.getAttribute('data-map-src');
+          if (!src) return;
+          var iframe = document.createElement('iframe');
+          iframe.className = 'map-frame';
+          iframe.title = 'PRO TECH SOLUTIONS Studio Map in Kataragama';
+          iframe.loading = 'lazy';
+          iframe.referrerPolicy = 'no-referrer-when-downgrade';
+          iframe.src = src;
+          mapFacade.textContent = '';
+          mapFacade.style.padding = '0';
+          mapFacade.appendChild(iframe);
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

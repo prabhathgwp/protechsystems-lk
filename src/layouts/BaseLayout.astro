@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingContact from '../components/FloatingContact.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE, isAdsEnabled } from '../config/site.config';
+import { absoluteUrl, buildOrganizationSchema } from '../lib/seo';
+
+interface AlternateLink {
+  hreflang: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  locale?: 'en' | 'si' | 'ta';
+  alternates?: AlternateLink[];
+  enableAds?: boolean;
+  whatsappMessage?: string;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/og/home.png',
+  ogType = 'website',
+  noindex = false,
+  locale = 'en',
+  alternates = [],
+  enableAds = false,
+  whatsappMessage,
+  schema,
+  pagefindIgnore = false,
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl(ogImage);
+const adsActiveOnPage = enableAds && isAdsEnabled();
+const ga4Id = SITE.analytics.ga4MeasurementId;
+const cfBeacon = SITE.analytics.cloudflareBeaconToken;
+const langAttr = locale === 'si' ? 'si' : locale === 'ta' ? 'ta' : 'en';
+const ogLocale = locale === 'si' ? 'si_LK' : locale === 'ta' ? 'ta_LK' : 'en_LK';
+
+const combinedSchema = [
+  buildOrganizationSchema(),
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+];
+---
+<!DOCTYPE html>
+<html
+  lang={langAttr}
+  data-theme={SITE.defaultTheme}
+  data-ads-enabled={adsActiveOnPage ? 'true' : 'false'}
+  data-ads-client={adsActiveOnPage ? SITE.adsense.client : ''}
+  data-ga4-id={ga4Id}
+>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="canonical" href={canonicalUrl} />
+
+  {alternates.map((alt) => (
+    <link rel="alternate" hreflang={alt.hreflang} href={absoluteUrl(alt.href)} />
+  ))}
+
+  {SITE.googleSiteVerification && (
+    <meta name="google-site-verification" content={SITE.googleSiteVerification} />
+  )}
+
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content={ogLocale} />
+  <meta property="og:site_name" content={SITE.brandName} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title={`${SITE.brandName} Guides RSS`} href="/rss.xml" />
+
+  {adsActiveOnPage && (
+    <>
+      <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+      <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin />
+    </>
+  )}
+
+  {ga4Id && (
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  )}
+
+  {/* Anti-flash theme init + frame-busting fallback (hashed into CSP at build time) */}
+  <script is:inline>
+    (function(){
+      try{
+        var t=localStorage.getItem('protech-theme');
+        if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}
+        if(window.top!==window.self){window.top.location=window.self.location;}
+      }catch(e){}
+    })();
+  </script>
+
+  <JsonLd schema={combinedSchema} />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <Header currentPath={Astro.url.pathname} locale={locale} />
+
+  <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : ''}>
+    <slot />
+  </main>
+
+  <Footer />
+  <FloatingContact whatsappMessage={whatsappMessage} />
+  <ConsentBanner />
+
+  <script src="/js/site.js" defer></script>
+  {cfBeacon && (
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: cfBeacon })}
+    ></script>
+  )}
+</body>
+</html>

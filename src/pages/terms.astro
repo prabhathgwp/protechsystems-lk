@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site.config';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Terms & Conditions', url: '/terms/' },
+];
+---
+<BaseLayout
+  title="Terms & Conditions | PRO TECH SOLUTIONS"
+  description="Terms and Conditions governing custom print orders, artwork rights, LKR pricing, courier delivery, and IT support services at PRO TECH SOLUTIONS."
+  canonicalPath="/terms/"
+  ogImage="/og/terms.png"
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Legal &amp; Compliance</span>
+      <h1>Terms &amp; Conditions</h1>
+      <p class="section-lead">Effective Date: December 2, 2026 &mdash; {SITE.brandName} ({SITE.domain})</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p>By accessing <strong>{SITE.siteUrl}</strong> or ordering printing or IT services from {SITE.brandName}, you agree to these terms.</p>
+      <h2>1. Quotes &amp; Pre-Press Approval</h2>
+      <p>Custom print jobs begin production only after you confirm our LKR quote and approve the digital proof. Customers are responsible for reviewing spelling, phone numbers, dates, Sinhala/Tamil text, and framing crops on digital proofs prior to final approval.</p>
+      <h2>2. Pricing &amp; Payment</h2>
+      <p>All listed starting prices and interactive calculator outputs are indicative figures in Sri Lankan Rupees (LKR). Final project totals — including exact courier fees or hardware replacement parts — are confirmed transparently before work starts.</p>
+      <h2>3. Customer Artwork Rights</h2>
+      <p>By submitting documents, logos, or photographs for printing, you confirm you own or have permission to reproduce the content. We reserve the right to decline unlawful, defamatory, or copyright-infringing print requests.</p>
+      <h2>4. Color &amp; Trim Tolerances</h2>
+      <p>Minor tonal variations between backlit RGB screens and physical CMYK or sublimation prints, as well as standard commercial guillotine tolerances (~0.5–1 mm), are normal within print industry standards.</p>
+      <h2>5. Turnaround &amp; Courier Delivery</h2>
+      <p>Standard print turnaround is 24–48 business hours, hardcover binding and photo framing take 2–4 business days, and island-wide courier takes 1–3 working days after dispatch. Delivery estimates exclude public/Poya holidays and severe weather disruptions.</p>
+      <h2>6. IT Repair &amp; Data Responsibility</h2>
+      <p>While we take careful precautions to back up user files during OS installations and hardware upgrades, customers are encouraged to keep an independent copy of critical records prior to drop-off.</p>
+      <h2>7. Governing Law &amp; Contact</h2>
+      <p>These terms are governed by the laws of Sri Lanka. Contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or visit {SITE.address.full}.</p>
+    </div>
+  </section>
+</BaseLayout>

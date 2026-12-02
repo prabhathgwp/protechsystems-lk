@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site.config';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Customer Reviews', url: '/reviews/' },
+];
+---
+<BaseLayout
+  title="Customer Reviews & Feedback | PRO TECH SOLUTIONS"
+  description="Read verified customer feedback and share your experience with PRO TECH SOLUTIONS printing, binding, framing, and IT services in Kataragama, Sri Lanka."
+  canonicalPath="/reviews/"
+  ogImage="/og/reviews.png"
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Verified Feedback</span>
+      <h1>Customer Reviews</h1>
+      <p class="section-lead">
+        We only publish genuine feedback from real customers who have ordered printing or IT services from PRO TECH SOLUTIONS — never fabricated testimonials.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge" style="width:fit-content;">Book Printing &amp; Binding</span>
+          <h3>Verified Review Slot #1</h3>
+          <p style="font-size:0.9rem;color:var(--ink-subtle);">
+            TODO: Add a real verified student or author review (name, city, service ordered, and genuine quote) once collected from Google Business Profile or WhatsApp.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge" style="width:fit-content;">Waterproof School Stickers</span>
+          <h3>Verified Review Slot #2</h3>
+          <p style="font-size:0.9rem;color:var(--ink-subtle);">
+            TODO: Add a real verified parent review covering waterproof sticker durability on school bottles and textbooks.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge" style="width:fit-content;">Photo Framing &amp; IT Support</span>
+          <h3>Verified Review Slot #3</h3>
+          <p style="font-size:0.9rem;color:var(--ink-subtle);">
+            TODO: Add a real verified Kataragama or island-wide business review covering framing quality or computer/printer repair.
+          </p>
+        </article>
+      </div>
+
+      <div class="cta-banner" style="margin-top:36px;">
+        <div>
+          <h2>Ordered from {SITE.brandName} Recently?</h2>
+          <p>We appreciate honest feedback on our print quality, turnaround time, and IT support. Send us your review via WhatsApp or Google Business Profile.</p>
+        </div>
+        <a class="btn btn-white" href={buildWhatsAppUrl('Hi PRO TECH SOLUTIONS, I would like to share feedback on my recent order: ')} target="_blank" rel="noopener noreferrer">
+          Share Your Feedback
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

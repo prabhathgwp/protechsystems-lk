@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /contact/thank-you/
+Disallow: /offline/
+
+Sitemap: https://protechsystems.lk/sitemap-index.xml

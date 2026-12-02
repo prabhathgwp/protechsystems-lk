@@ -1,0 +1,132 @@
+---
+import { Picture } from 'astro:assets';
+import logoImg from '../assets/logo.jpg';
+import { SITE } from '../config/site.config';
+
+interface Props {
+  currentPath: string;
+  locale?: 'en' | 'si' | 'ta';
+}
+
+const { currentPath, locale = 'en' } = Astro.props;
+
+const navByLocale = {
+  en: [
+    { label: 'Services', href: '/services/' },
+    { label: 'Guides', href: '/guides/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Locations', href: '/locations/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Contact', href: '/contact/' },
+  ],
+  si: [
+    { label: 'මුල් පිටුව', href: '/si/' },
+    { label: 'සේවාවන්', href: '/si/services/' },
+    { label: 'මඟපෙන්වීම්', href: '/guides/' },
+    { label: 'සම්බන්ධ වන්න', href: '/si/contact/' },
+  ],
+  ta: [
+    { label: 'முகப்பு', href: '/ta/' },
+    { label: 'சேவைகள்', href: '/ta/services/' },
+    { label: 'வழிகாட்டிகள்', href: '/guides/' },
+    { label: 'தொடர்பு', href: '/ta/contact/' },
+  ],
+};
+
+const navItems = navByLocale[locale];
+const homeHref = locale === 'en' ? '/' : `/${locale}/`;
+const contactHref = locale === 'en' ? '/contact/' : `/${locale}/contact/`;
+const quoteLabel = locale === 'si' ? 'මිල ගණන්' : locale === 'ta' ? 'விலை விபரம்' : 'Get a Quote';
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={homeHref} aria-label={`${SITE.brandName} Home`}>
+      <Picture
+        src={logoImg}
+        widths={[44, 88]}
+        sizes="44px"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpeg"
+        alt={`${SITE.brandName} logo`}
+        width={44}
+        height={44}
+        class="brand-logo"
+        loading="eager"
+        decoding="async"
+      />
+      <span>
+        {SITE.brandName}
+        <span class="brand-sub">Printing &amp; IT Services</span>
+      </span>
+    </a>
+
+    <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="Primary Navigation">
+      <ul class="nav-links">
+        {navItems.map((item) => {
+          const isCurrent =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <li>
+              <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <nav class="lang-switcher lang-switcher-desktop" aria-label="Language switcher">
+        <a href="/" aria-current={locale === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
+        <a href="/si/" aria-current={locale === 'si' ? 'true' : undefined} hreflang="si" lang="si">සිං</a>
+        <a href="/ta/" aria-current={locale === 'ta' ? 'true' : undefined} hreflang="ta" lang="ta">தமி</a>
+      </nav>
+
+      <a class="icon-btn" href="/search/" aria-label="Search site" title="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="sr-only">Search</span>
+      </a>
+
+      <button
+        class="icon-btn theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-pressed="false"
+        aria-label="Switch to light mode"
+        title="Switch to light mode"
+      >
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label">Light</span>
+      </button>
+
+      <a class="btn btn-primary btn-sm header-cta-desktop" href={contactHref}>{quoteLabel}</a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

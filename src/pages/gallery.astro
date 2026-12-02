@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const gallerySlots = [
+  { title: 'Hardcover Thesis & Softcover Books', category: 'Book Printing', note: 'TODO: Replace with real studio photo of finished hardcover & softcover bound books' },
+  { title: 'Waterproof School Name Sticker Sheets', category: 'School Stickers', note: 'TODO: Replace with real studio photo of laminated vinyl sticker packs on bottle & book' },
+  { title: 'Gallery Photo Framing & Cotton Canvas', category: 'Photo Framing', note: 'TODO: Replace with real studio photo of teak & matte-black framed prints' },
+  { title: 'Custom 11oz Sublimation & Magic Mugs', category: 'Custom Mugs', note: 'TODO: Replace with real studio photo of freshly pressed ceramic mugs' },
+  { title: '300gsm Laminated Business Cards & Flyers', category: 'Commercial Print', note: 'TODO: Replace with real studio photo of matte/glossy business card stacks' },
+  { title: 'Workstation Upgrades & Printer Servicing', category: 'IT Workshop', note: 'TODO: Replace with real workshop photo of SSD upgrade or printer maintenance' },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Work Gallery', url: '/gallery/' },
+];
+---
+<BaseLayout
+  title="Studio Work Gallery & Print Samples | PRO TECH SOLUTIONS"
+  description="Browse print samples and studio showcase categories from PRO TECH SOLUTIONS in Kataragama — books, waterproof stickers, framed photos, mugs & IT work."
+  canonicalPath="/gallery/"
+  ogImage="/og/gallery.png"
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Print Portfolio</span>
+      <h1>Studio Work Gallery</h1>
+      <p class="section-lead">
+        Real photography of finished books, frames, mugs, and sticker sheets from our Kataragama studio will be published in these showcase slots as we photograph recent jobs (with client permission).
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {gallerySlots.map((slot) => (
+          <article class="card">
+            <div class="gallery-placeholder" role="img" aria-label={`Photo placeholder for ${slot.title}`}>
+              <span class="badge" style="margin-bottom:8px;">{slot.category}</span>
+              <span>{slot.note}</span>
+            </div>
+            <h3>{slot.title}</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Visit our studio at No. 8, Pussadewa Road, Kataragama to inspect physical paper stocks, vinyl stickers, and frame mouldings in person.
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

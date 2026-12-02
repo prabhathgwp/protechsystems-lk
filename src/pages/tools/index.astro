@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+
+const tools = [
+  {
+    name: 'Print Cost Estimator (LKR)',
+    href: '/tools/print-cost-estimator/',
+    badge: 'Books & Documents',
+    desc: 'Estimate LKR pricing ranges for A4/A5/B5 books, theses, and workbooks based on page count, monochrome vs. color split, binding style, and copies.',
+  },
+  {
+    name: 'School Sticker Pack Calculator',
+    href: '/tools/sticker-pack-calculator/',
+    badge: 'School & Kids',
+    desc: 'Enter how many exercise books, textbooks, bottles, lunch boxes, and stationery items your child has to pick the most economical 30, 60, or 120 sticker pack.',
+  },
+  {
+    name: 'Photo Frame & Mug Resolution Helper',
+    href: '/tools/photo-frame-size-helper/',
+    badge: 'Photos & Framing',
+    desc: 'Enter your image pixel dimensions (width × height) to instantly check print DPI sharpness for 6×8, 8×10, A4, 12×18, 16×24 frames and 11oz sublimation mugs.',
+  },
+  {
+    name: 'PDF Print-Readiness Checklist',
+    href: '/tools/pdf-print-readiness-checklist/',
+    badge: 'Pre-Press',
+    desc: 'Interactive 10-point pre-flight verification tool covering 3 mm bleed, safe margins, 300 DPI graphics, CMYK black, and embedded Sinhala/Tamil/English fonts.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Free Print Tools', url: '/tools/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema(
+    tools.map((t) => ({ name: t.name, url: t.href })),
+    'PRO TECH SOLUTIONS Free Online Print Calculators & Checklists'
+  ),
+];
+---
+<BaseLayout
+  title="Free Online Print Calculators & Checklists | PRO TECH"
+  description="Free interactive tools from PRO TECH SOLUTIONS: LKR Print Cost Estimator, School Sticker Pack Calculator, Photo Frame Resolution Helper & PDF Checklist."
+  canonicalPath="/tools/"
+  ogImage="/og/tools.png"
+  schema={schemas}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Free Utilities</span>
+      <h1>Free Print Calculators &amp; Pre-Press Tools</h1>
+      <p class="section-lead">
+        Fast, private, browser-based tools that run 100% on your device with zero uploads required. Plan budgets in LKR, check photo sharpness, and pre-flight PDFs before ordering.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {tools.map((tool) => (
+          <article class="card">
+            <div><span class="badge">{tool.badge}</span></div>
+            <h3><a href={tool.href}>{tool.name}</a></h3>
+            <p>{tool.desc}</p>
+            <div class="card-footer">
+              <span class="price-note">Free &bull; Runs locally in browser</span>
+              <a class="btn btn-primary btn-sm" href={tool.href}>Launch Tool</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE, buildWhatsAppUrl } from '../../config/site.config';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+// TODO: Have a native Tamil speaker review and refine all translated copy below.
+
+const alternates = [
+  { hreflang: 'en', href: '/contact/' },
+  { hreflang: 'si', href: '/si/contact/' },
+  { hreflang: 'ta', href: '/ta/contact/' },
+  { hreflang: 'x-default', href: '/contact/' },
+];
+
+const breadcrumbs = [
+  { name: 'முகப்பு', url: '/ta/' },
+  { name: 'தொடர்பு', url: '/ta/contact/' },
+];
+---
+<BaseLayout
+  title="தொடர்பு கொள்ள & விலை கேளுங்கள் | PRO TECH SOLUTIONS"
+  description="கதிர்காமம் PRO TECH SOLUTIONS அச்சு மற்றும் IT சேவை மையத்தைத் தொடர்பு கொள்ளுங்கள். WhatsApp, மின்னஞ்சல் & முகவரி."
+  canonicalPath="/ta/contact/"
+  ogImage="/og/contact.png"
+  locale="ta"
+  alternates={alternates}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">தொடர்பு விபரங்கள்</span>
+      <h1>PRO TECH SOLUTIONS தொடர்பு</h1>
+      <p class="section-lead">புத்தக அச்சு, பள்ளி ஸ்டிக்கர்கள், புகைப்பட பிரேமிங் அல்லது IT சேவைகளுக்கு விரைவான LKR விலையைப் பெறுங்கள்.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 style="font-size:1.3rem;">முகவரி &amp; தொடர்பு</h2>
+        <p><strong>முகவரி:</strong> இல. 8, புஸ்ஸதேவ வீதி, கதிர்காமம், இலங்கை</p>
+        <p><strong>மின்னஞ்சல்:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p><strong>தொலைபேசி / WhatsApp:</strong> <a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <a class="btn btn-wa" href={buildWhatsAppUrl('வணக்கம் PRO TECH SOLUTIONS, அச்சு/IT சேவை குறித்து விபரம் தேவை.')} target="_blank" rel="noopener noreferrer">WhatsApp செய்தி அனுப்பவும்</a>
+          <a class="btn btn-primary" href="/contact/">முழு Quote படிவம் (EN)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.3rem;">திறந்திருக்கும் நேரம்</h2>
+        <ul class="card-list" style="margin-bottom:0;">
+          <li><strong>திங்கள் – வெள்ளி:</strong> காலை 8:30 – மாலை 7:00</li>
+          <li><strong>சனி:</strong> காலை 9:00 – மாலை 5:30</li>
+          <li><strong>ஞாயிறு &amp; போயா தினம்:</strong> மூடப்படும்</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site.config';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Reprint & Refund Policy', url: '/refund-policy/' },
+];
+---
+<BaseLayout
+  title="Reprint, Cancellation & Refund Policy | PRO TECH SOLUTIONS"
+  description="Clear cancellation, free replacement reprint, and refund policy for custom books, school stickers, photo frames, mugs & commercial print at PRO TECH SOLUTIONS."
+  canonicalPath="/refund-policy/"
+  ogImage="/og/refund-policy.png"
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Customer Protection</span>
+      <h1>Reprint, Cancellation &amp; Refund Policy</h1>
+      <p class="section-lead">Effective Date: December 2, 2026 &mdash; {SITE.brandName}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p>Because customized print items are made individually to your text, photos, and specifications, we follow a fair, transparent cancellation and reprint policy.</p>
+      <h2>1. Order Cancellations Before Production</h2>
+      <p>Orders may be cancelled for a <strong>100% full refund</strong> at any time <strong>before</strong> printing, binding, framing, or sublimation begins. Once production has started on personalized items, cancellation is no longer possible.</p>
+      <h2>2. Transit Damage or Printing Defects (Free Reprint or Refund)</h2>
+      <p>If your parcel arrives damaged by courier, contains a printing or binding defect, or differs materially from your approved proof, contact us within <strong>48 hours of delivery</strong> with clear photographs of the item and outer packaging. We will promptly provide your choice of:</p>
+      <ul>
+        <li>A <strong>free replacement reprint</strong> shipped at zero additional courier cost, or</li>
+        <li>A <strong>full refund</strong> processed within 5–7 business days via bank transfer or original payment method.</li>
+      </ul>
+      <h2>3. Non-Refundable Situations</h2>
+      <p>Refunds cannot be issued for typographical errors, spelling mistakes, or low-resolution images that were approved by the customer in the pre-press digital proof.</p>
+      <h2>4. How to Raise a Claim</h2>
+      <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or message our studio on WhatsApp with your order name, date, and photos.</p>
+    </div>
+  </section>
+</BaseLayout>

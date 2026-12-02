@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SERVICES, formatLkr } from '../../config/site.config';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+// TODO: Have a native Tamil speaker review and refine all translated copy below.
+
+const alternates = [
+  { hreflang: 'en', href: '/services/' },
+  { hreflang: 'si', href: '/si/services/' },
+  { hreflang: 'ta', href: '/ta/services/' },
+  { hreflang: 'x-default', href: '/services/' },
+];
+
+const breadcrumbs = [
+  { name: 'முகப்பு', url: '/ta/' },
+  { name: 'சேவைகள் & விலைகள்', url: '/ta/services/' },
+];
+
+const taNames: Record<string, string> = {
+  'book-printing-binding': 'புத்தக அச்சு மற்றும் பைண்டிங்',
+  'school-name-stickers': 'நீர்ப்புகா பள்ளி பெயர் ஸ்டிக்கர்கள்',
+  'photo-framing-canvas': 'புகைப்பட பிரேமிங் & கேன்வாஸ் அச்சு',
+  'custom-mugs-gifts': 'தனிப்பயன் மக் & நிறுவன பரிசுகள்',
+  'commercial-printing-design': 'வணிக அட்டைகள், பிரசுரங்கள் & வடிவமைப்பு',
+  'it-support': 'கணினி, பிரிண்டர் பழுதுபார்ப்பு & IT சேவைகள்',
+};
+---
+<BaseLayout
+  title="அச்சு மற்றும் IT சேவைகள் (LKR விலைகள்) | PRO TECH SOLUTIONS"
+  description="PRO TECH SOLUTIONS இன் புத்தக அச்சு, பள்ளி பெயர் ஸ்டிக்கர்கள், புகைப்பட பிரேமிங், மக் அச்சு மற்றும் IT சேவைகளின் ஆரம்ப LKR விலைகள்."
+  canonicalPath="/ta/services/"
+  ogImage="/og/services.png"
+  locale="ta"
+  alternates={alternates}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">சேவை பட்டியல்</span>
+      <h1>அச்சு மற்றும் தொழில்நுட்ப சேவைகள்</h1>
+      <p class="section-lead">தெளிவான இலங்கை ரூபாய் (LKR) ஆரம்ப விலைகள் மற்றும் இலங்கை முழுவதும் கூரியர் வசதி.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {SERVICES.map((service) => (
+          <article class="card">
+            <span class={`spec-icon icon-${service.iconColor}`} aria-hidden="true">{service.code}</span>
+            <h3><a href={`/services/${service.slug}/`}>{taNames[service.slug] ?? service.name}</a></h3>
+            <p>{service.tagline}</p>
+            <div class="card-footer">
+              <div>
+                <span class="price-note">ஆரம்ப விலை</span>
+                <span class="price-tag">{formatLkr(service.startingPriceLkr)}</span>
+              </div>
+              <a class="btn btn-outline btn-sm" href={`/services/${service.slug}/`}>விபரங்கள் (EN)</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

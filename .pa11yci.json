@@ -1,0 +1,17 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "runners": ["axe", "htmlcs"],
+    "timeout": 30000
+  },
+  "urls": [
+    "http://127.0.0.1:4321/",
+    "http://127.0.0.1:4321/services/",
+    "http://127.0.0.1:4321/services/book-printing-binding/",
+    "http://127.0.0.1:4321/guides/",
+    "http://127.0.0.1:4321/guides/print-ready-pdf-guide/",
+    "http://127.0.0.1:4321/tools/print-cost-estimator/",
+    "http://127.0.0.1:4321/contact/",
+    "http://127.0.0.1:4321/privacy-policy/"
+  ]
+}

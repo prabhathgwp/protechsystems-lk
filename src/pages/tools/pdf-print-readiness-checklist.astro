@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const items = [
+  'Document canvas matches exact finished trim size in mm (A4, A5, 90×55 mm card, etc.).',
+  '3 mm bleed extends past trim lines on all edge-to-edge backgrounds and photographs.',
+  'All text, logos, QR codes, and page numbers sit at least 5–10 mm inside safe margins (38 mm left gutter for hardcover theses).',
+  'All embedded photographs are 300 DPI at 100% print size (not WhatsApp-compressed images).',
+  'Commercial flyers/cards use CMYK color mode; small body text is set to pure 100% K (C:0 M:0 Y:0 K:100).',
+  'Large solid black covers use balanced Rich Black (C:40 M:30 Y:30 K:100) rather than 400% registration black.',
+  'All fonts (especially Sinhala & Tamil Unicode or decorative fonts) are embedded in the PDF or converted to outlines.',
+  'Multi-page books are exported as sequential single pages (Page 1, 2, 3...) — not manual printer spreads.',
+  'Hairlines and decorative borders are at least 0.25 pt thick so they do not vanish in print.',
+  'Spelling, LKR prices, phone numbers, Table of Contents, and page numbering proofread at 100% zoom.',
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Tools', url: '/tools/' },
+  { name: 'PDF Print-Readiness Checklist', url: '/tools/pdf-print-readiness-checklist/' },
+];
+---
+<BaseLayout
+  title="Interactive PDF Print-Readiness Checklist | PRO TECH"
+  description="Pre-flight your book, flyer, business card, or thesis PDF before printing with our interactive 10-point bleed, DPI, CMYK & font embedding checklist."
+  canonicalPath="/tools/pdf-print-readiness-checklist/"
+  ogImage="/og/tools-pdf-print-readiness-checklist.png"
+  enableAds={true}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="badge">Pre-Flight Tool</span>
+      <h1 style="margin-top:12px;">PDF Print-Readiness Checklist</h1>
+      <p class="section-lead">
+        Tick off all 10 pre-press checks before sending your file to any commercial print shop. Your progress saves automatically in your browser.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div class="result-box" style="margin-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;" aria-live="polite">
+        <div>
+          <span class="section-tag">Pre-Flight Score</span>
+          <div class="result-price" id="pdf-score" style="margin:2px 0 0;">0 / 10 Ready</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="pdf-reset">Reset Checklist</button>
+          <a class="btn btn-primary btn-sm" href="/contact/">Send File for Free Studio Check</a>
+        </div>
+      </div>
+
+      <div class="card" id="pdf-checklist">
+        {items.map((text, i) => (
+          <label style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;min-height:44px;">
+            <input type="checkbox" data-check-idx={i} style="width:20px;height:20px;margin-top:2px;flex-shrink:0;" />
+            <span style="color:var(--ink-muted);font-size:0.95rem;"><strong style="color:var(--ink);">#{i + 1}.</strong> {text}</span>
+          </label>
+        ))}
+      </div>
+
+      <p style="margin-top:20px;font-size:0.9rem;color:var(--ink-muted);">
+        Need a detailed walkthrough of any step above? Read our full <a href="/guides/print-ready-pdf-guide/">How to Prepare Print-Ready PDFs Guide</a>.
+      </p>
+
+      <AdSlot slot="articleEnd" variant="banner" />
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'protech-pdf-checklist-v1';
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-check-idx]'));
+      var scoreEl = document.getElementById('pdf-score');
+      var resetBtn = document.getElementById('pdf-reset');
+      if (!boxes.length || !scoreEl) return;
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+        boxes.forEach(function (b, idx) { b.checked = Boolean(saved[idx]); });
+      } catch (e) {}
+
+      function refresh() {
+        var count = boxes.filter(function (b) { return b.checked; }).length;
+        scoreEl.textContent = count + ' / ' + boxes.length + (count === boxes.length ? ' \u2014 Print Ready!' : ' Checked');
+        try {
+          localStorage.setItem(KEY, JSON.stringify(boxes.map(function (b) { return b.checked; })));
+        } catch (e) {}
+      }
+
+      boxes.forEach(function (b) { b.addEventListener('change', refresh); });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          boxes.forEach(function (b) { b.checked = false; });
+          refresh();
+        });
+      }
+      refresh();
+    })();
+  </script>
+</BaseLayout>

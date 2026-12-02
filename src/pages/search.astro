@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Search', url: '/search/' },
+];
+---
+<BaseLayout
+  title="Search Guides, Services & Tools | PRO TECH SOLUTIONS"
+  description="Search across PRO TECH SOLUTIONS printing services, LKR pricing guides, pre-press tutorials, IT checklists, and Sri Lanka delivery locations."
+  canonicalPath="/search/"
+  noindex={true}
+  pagefindIgnore={true}
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Instant Static Search</span>
+      <h1>Search PRO TECH SOLUTIONS</h1>
+      <p class="section-lead">Search across all services, 12 print &amp; IT guides, free calculators, and service locations.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div id="pagefind-search" class="card" style="min-height:180px;">
+        <p id="search-loading-msg" style="margin:0;color:var(--ink-muted);">Loading static search index...</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var container = document.getElementById('pagefind-search');
+      var msg = document.getElementById('search-loading-msg');
+      if (!container) return;
+
+      // Lazy-load Pagefind CSS and JS ONLY on /search/
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/pagefind/pagefind-ui.css';
+      document.head.appendChild(link);
+
+      var script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = function () {
+        if (msg) msg.remove();
+        if (typeof window.PagefindUI === 'function') {
+          new window.PagefindUI({
+            element: '#pagefind-search',
+            showSubResults: true,
+            showImages: false,
+          });
+          try {
+            var q = new URLSearchParams(window.location.search).get('q');
+            if (q) {
+              var input = container.querySelector('input');
+              if (input) {
+                input.value = q;
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+            }
+          } catch (e) {}
+        }
+      };
+      script.onerror = function () {
+        if (msg) msg.textContent = 'Search index builds automatically during production build (npm run build). Browse /services/ or /guides/ meanwhile.';
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
+</BaseLayout>

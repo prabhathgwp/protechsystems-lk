@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site.config';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Advertising Disclosure', url: '/ad-disclosure/' },
+];
+---
+<BaseLayout
+  title="Advertising Disclosure | PRO TECH SOLUTIONS"
+  description="How PRO TECH SOLUTIONS displays clearly labeled Google AdSense ads strictly on free educational guides and print tools while keeping service pages ad-free."
+  canonicalPath="/ad-disclosure/"
+  ogImage="/og/ad-disclosure.png"
+  schema={buildBreadcrumbSchema(breadcrumbs)}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Editorial Independence</span>
+      <h1>Advertising Disclosure</h1>
+      <p class="section-lead">How we keep our educational guides and online print tools 100% free.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p>
+        {SITE.brandName} publishes original technical guides on pre-press PDF setup, thesis binding, paper GSM, waterproof stickers, and office IT maintenance, along with free browser calculators, at no cost to visitors.
+      </p>
+      <h2>Where Ads Appear — And Where They Never Appear</h2>
+      <ul>
+        <li><strong>Educational Content &amp; Tools Only:</strong> Clearly labeled Google AdSense display units appear only on long-form Guides (`/guides/...`) and free Tools (`/tools/...`) when advertising is enabled.</li>
+        <li><strong>Strictly Ad-Free Business Zones:</strong> Our Homepage (`/`), Service &amp; Pricing pages (`/services/...`), Location pages (`/locations/...`), Contact &amp; Quote Builder (`/contact/`), Legal pages, Search, Thank-You, and 404 pages are kept 100% ad-free.</li>
+        <li><strong>Zero Sponsored Bias:</strong> Every paper stock, printer maintenance tip, and binding recommendation in our guides reflects our genuine workshop experience — never paid placements.</li>
+      </ul>
+      <p>Questions about our advertising practices? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or view our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

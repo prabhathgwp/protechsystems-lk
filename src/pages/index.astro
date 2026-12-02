@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, SERVICES, ORDER_STEPS, HOME_FAQS, formatLkr, buildWhatsAppUrl } from '../config/site.config';
+import { buildLocalBusinessSchema, buildWebSiteSchema, buildFaqSchema } from '../lib/seo';
+
+const allGuides = await getCollection('guides');
+const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 3);
+
+const alternates = [
+  { hreflang: 'en', href: '/' },
+  { hreflang: 'si', href: '/si/' },
+  { hreflang: 'ta', href: '/ta/' },
+  { hreflang: 'x-default', href: '/' },
+];
+
+const schemas = [
+  buildLocalBusinessSchema(),
+  buildWebSiteSchema(),
+  buildFaqSchema(HOME_FAQS),
+];
+---
+<BaseLayout
+  title="PRO TECH SOLUTIONS | Printing, Stickers & IT Services Sri Lanka"
+  description="Commercial print studio & IT services in Kataragama serving Sri Lanka. Book printing & binding, waterproof school stickers, photo framing, mugs & PC repair."
+  canonicalPath="/"
+  ogImage="/og/home.png"
+  alternates={alternates}
+  schema={schemas}
+>
+  <!-- Deep-Navy Immediate-Paint Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Print Studio &amp; IT Partner &mdash; Kataragama &amp; Island-Wide Sri Lanka
+        </div>
+        <h1>Precision <span class="text-primary">Printing</span>, Custom Creations &amp; Reliable IT Solutions.</h1>
+        <p class="hero-lead">
+          From high-resolution book printing, thesis hardcover binding, photo framing, and waterproof school name stickers to 300gsm business cards and dependable computer IT support &mdash; PRO TECH SOLUTIONS delivers calibrated quality with island-wide courier dispatch.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/services/">Explore Services &amp; Pricing</a>
+          <a class="btn btn-wa" href={buildWhatsAppUrl('Hi PRO TECH SOLUTIONS, I would like a quote for printing or IT services.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp-click">WhatsApp for Quote</a>
+          <a class="btn btn-hero-ghost" href="/tools/print-cost-estimator/">Estimate Print Cost</a>
+        </div>
+        <div class="hero-stats" role="group" aria-label="Service Guarantees">
+          <div>
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Color-Calibrated Output</span>
+          </div>
+          <div>
+            <span class="stat-value">24&ndash;48h</span>
+            <span class="stat-label">Standard Print Turnaround</span>
+          </div>
+          <div>
+            <span class="stat-value">Island-wide</span>
+            <span class="stat-label">Courier &amp; Local Pickup</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Featured Studio Capabilities">
+        <div class="cmyk-bar" aria-hidden="true">
+          <span class="cmyk-c"></span>
+          <span class="cmyk-m"></span>
+          <span class="cmyk-y"></span>
+          <span class="cmyk-k"></span>
+        </div>
+        <h2 class="panel-title">All-In-One Production Studio</h2>
+        <p class="panel-sub">Commercial presses paired with hands-on graphic design &amp; IT engineering in Kataragama.</p>
+        <div class="spec-list">
+          <div class="spec-item">
+            <span class="spec-icon icon-blue" aria-hidden="true">BK</span>
+            <div>
+              <h3>Book Printing &amp; Binding</h3>
+              <p>Softcover, hardcover thesis binding, Wire-O spiral &amp; document layout from LKR 1,850.</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon icon-amber" aria-hidden="true">NS</span>
+            <div>
+              <h3>Waterproof School Name Stickers</h3>
+              <p>Wash-safe laminated vinyl labels for books, bottles &amp; lunch boxes from LKR 950.</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon icon-teal" aria-hidden="true">PF</span>
+            <div>
+              <h3>Photo Framing &amp; Sublimation Mugs</h3>
+              <p>Archival glass frames, 280gsm cotton canvas &amp; dishwasher-safe 11oz mugs from LKR 1,250.</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon icon-slate" aria-hidden="true">IT</span>
+            <div>
+              <h3>IT Support &amp; Hardware Repair</h3>
+              <p>PC servicing, SSD upgrades, Wi-Fi networking &amp; office printer maintenance from LKR 2,000.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 6 Core Service Cards -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-row">
+        <div class="section-header">
+          <span class="section-tag">Core Capabilities</span>
+          <h2>Complete Printing &amp; Technology Services Under One Roof</h2>
+          <p class="section-lead">
+            Every custom order receives a free human pre-press inspection and digital proof before production starts.
+          </p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/services/">Compare All Rates</a>
+      </div>
+
+      <div class="grid-3">
+        {SERVICES.map((service) => (
+          <article class="card">
+            <span class={`spec-icon icon-${service.iconColor}`} aria-hidden="true">{service.code}</span>
+            <h3><a href={`/services/${service.slug}/`}>{service.name}</a></h3>
+            <p>{service.tagline}</p>
+            <ul class="card-list">
+              {service.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="card-footer">
+              <div>
+                <span class="price-note">{service.priceUnitLabel}</span>
+                <span class="price-tag">{formatLkr(service.startingPriceLkr)}</span>
+              </div>
+              <a class="btn btn-outline btn-sm" href={`/services/${service.slug}/`}>View Details</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Order Process -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">Simple Ordering Process</span>
+        <h2>From File to Delivery in 4 Clear Steps</h2>
+        <p class="section-lead">We check bleed, resolution, margins, and fonts before your job touches the press.</p>
+      </div>
+
+      <div class="grid-4">
+        {ORDER_STEPS.map((s) => (
+          <div class="step-card">
+            <span class="step-num">{s.step}</span>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Why Choose Us -->
+  <section class="section" id="about">
+    <div class="container grid-2">
+      <div>
+        <span class="section-tag">About {SITE.brandName}</span>
+        <h2>Print Craftsmanship Paired with Real IT Expertise</h2>
+        <p class="section-lead" style="margin-bottom:16px;">
+          Based at {SITE.address.full}, PRO TECH SOLUTIONS serves students, parents, hotels, and enterprises locally in Kataragama, Tissamaharama, Wellawaya, Monaragala, and island-wide across Sri Lanka.
+        </p>
+        <p style="color:var(--ink-muted);margin-bottom:22px;">
+          Unlike automated brokers, our technicians personally verify your PDFs, optimize photo resolution, typeset English, Sinhala, and Tamil cleanly, and support the very computers and printers small offices rely on daily.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a class="btn btn-primary" href="/about/">About Our Studio</a>
+          <a class="btn btn-outline" href="/locations/">Service Areas</a>
+        </div>
+      </div>
+
+      <div class="card" style="justify-content:center;">
+        <h3 style="margin-top:0;">Why Customers Choose PRO TECH SOLUTIONS</h3>
+        <ul class="card-list" style="margin-bottom:0;gap:11px;">
+          <li><strong>Free Pre-Press File Check:</strong> Margins, 300 DPI sharpness, and embedded fonts checked before every run.</li>
+          <li><strong>Transparent LKR Pricing:</strong> Clear quotes upfront with zero surprise artwork fees.</li>
+          <li><strong>Built for Sri Lankan Weather:</strong> Laminated covers, moisture-sealed packaging, and waterproof PVC vinyl stickers.</li>
+          <li><strong>Free Online Planning Tools:</strong> Estimate book costs, sticker pack sizes, and photo sharpness anytime.</li>
+          <li><strong>Nationwide Protective Courier:</strong> 1–3 working-day doorstep delivery across all 25 districts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Interactive Print Tools Strip -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-row">
+        <div class="section-header">
+          <span class="section-tag">Free Customer Utilities</span>
+          <h2>Plan Your Print Order in Seconds</h2>
+          <p class="section-lead">Instant browser-based calculators designed specifically for Sri Lankan print sizes and LKR budgets.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/tools/">All 4 Tools</a>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <h3 style="margin-top:0;"><a href="/tools/print-cost-estimator/">Print Cost Estimator</a></h3>
+          <p style="font-size:0.88rem;">Calculate estimated LKR ranges for books, theses, and workbooks by pages, color, and binding.</p>
+          <a class="btn btn-outline btn-sm" href="/tools/print-cost-estimator/" style="margin-top:auto;">Open Tool</a>
+        </article>
+        <article class="card">
+          <h3 style="margin-top:0;"><a href="/tools/sticker-pack-calculator/">Sticker Pack Calculator</a></h3>
+          <p style="font-size:0.88rem;">Tally your child's books, bottles, and stationery to find the right 30, 60, or 120 sticker pack.</p>
+          <a class="btn btn-outline btn-sm" href="/tools/sticker-pack-calculator/" style="margin-top:auto;">Open Tool</a>
+        </article>
+        <article class="card">
+          <h3 style="margin-top:0;"><a href="/tools/photo-frame-size-helper/">Photo Frame Size Helper</a></h3>
+          <p style="font-size:0.88rem;">Enter your image pixels to verify crisp sharpness for 8×10, 12×18, 16×24 frames &amp; mugs.</p>
+          <a class="btn btn-outline btn-sm" href="/tools/photo-frame-size-helper/" style="margin-top:auto;">Open Tool</a>
+        </article>
+        <article class="card">
+          <h3 style="margin-top:0;"><a href="/tools/pdf-print-readiness-checklist/">PDF Print Checklist</a></h3>
+          <p style="font-size:0.88rem;">Interactive 10-point pre-flight check for 3mm bleed, CMYK black, and embedded fonts.</p>
+          <a class="btn btn-outline btn-sm" href="/tools/pdf-print-readiness-checklist/" style="margin-top:auto;">Open Tool</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Print & IT Guides -->
+  <section class="section">
+    <div class="container">
+      <div class="section-row">
+        <div class="section-header">
+          <span class="section-tag">Print &amp; Tech Knowledge Hub</span>
+          <h2>Featured Practical Guides</h2>
+          <p class="section-lead">12 in-depth guides covering pre-press setup, thesis binding, paper GSM, school stickers, backups, and office Wi-Fi.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/guides/">Browse All 12 Guides</a>
+      </div>
+
+      <div class="grid-3">
+        {featuredGuides.map((guide) => (
+          <article class="card">
+            <div><span class="badge">{guide.data.category}</span></div>
+            <h3><a href={`/guides/${guide.id}/`}>{guide.data.title}</a></h3>
+            <p>{guide.data.description}</p>
+            <div class="card-footer">
+              <span class="price-note">{guide.data.readTime}</span>
+              <a class="btn btn-outline btn-sm" href={`/guides/${guide.id}/`}>Read Guide</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section section-soft" id="faq">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">Frequently Asked Questions</span>
+        <h2>Answers About Files, Turnaround &amp; Delivery</h2>
+      </div>
+
+      <div class="faq-list center">
+        {HOME_FAQS.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <div class="faq-answer">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+
+      <div style="text-align:center;margin-top:24px;">
+        <a class="btn btn-outline btn-sm" href="/faq/">Read All Frequently Asked Questions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Ready to Start Your Next Print or IT Project?</h2>
+          <p>Request a transparent LKR quote for books, waterproof school stickers, framing, mugs, commercial print, or IT support.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a class="btn btn-white" href="/contact/">Request a Quote</a>
+          <a class="btn btn-wa" href={buildWhatsAppUrl('Hi PRO TECH SOLUTIONS, I would like to start an order.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp-click">WhatsApp Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { HOME_FAQS, type FaqEntry } from '../config/site.config';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/seo';
+
+const extraFaqs: FaqEntry[] = [
+  {
+    category: 'Ordering & Files',
+    question: 'How should I send large PDFs or original camera photos without losing quality?',
+    answer:
+      'Attach original files via WhatsApp using the Document option (never standard Gallery image compression), email them to info@protechsystems.lk, or share a Google Drive download link with your quote request.',
+  },
+  {
+    category: 'Printing & Quality',
+    question: 'Why do bright RGB colors on my phone look slightly different when printed?',
+    answer:
+      'Screens emit backlit RGB light while presses mix physical CMYK pigments. We use calibrated CMYK profiles and offer single-sheet proofs for color-critical commercial orders. Read our RGB vs CMYK guide for practical tips.',
+  },
+  {
+    category: 'Printing & Quality',
+    question: 'Can I print Sinhala and Tamil text cleanly without broken characters?',
+    answer:
+      'Yes. We typeset and verify English, Sinhala, and Tamil Unicode fonts daily and confirm every vowel sign and ligature in your digital proof before printing.',
+  },
+  {
+    category: 'Delivery & Payment',
+    question: 'What happens if a framed photo or custom mug arrives damaged by courier?',
+    answer:
+      'We pack glass frames and ceramic mugs in reinforced corner guards and shock cushioning. If transit damage occurs, share photos within 48 hours of delivery and we issue a free replacement reprint or full refund under our Reprint & Refund Policy.',
+  },
+  {
+    category: 'IT Services',
+    question: 'Can you upgrade my slow office PC with an SSD without losing my existing files?',
+    answer:
+      'Yes. We back up your documents, photos, and accounting folders first, install the new SSD and clean OS/drivers, and restore your files cleanly.',
+  },
+];
+
+const allFaqs = [...HOME_FAQS, ...extraFaqs];
+const categories = Array.from(new Set(allFaqs.map((f) => f.category)));
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'FAQ', url: '/faq/' },
+];
+---
+<BaseLayout
+  title="Frequently Asked Questions (Printing & IT) | PRO TECH"
+  description="Answers to common questions about print file formats, waterproof school stickers, thesis binding, turnaround times, island-wide courier & IT repairs."
+  canonicalPath="/faq/"
+  ogImage="/og/faq.png"
+  schema={[buildBreadcrumbSchema(breadcrumbs), buildFaqSchema(allFaqs)]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <span class="section-tag">Help Center</span>
+      <h1>Frequently Asked Questions</h1>
+      <p class="section-lead">Clear answers on file preparation, waterproof vinyl stickers, thesis binding, courier packaging, and IT repairs at PRO TECH SOLUTIONS.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:880px;">
+      {categories.map((cat) => (
+        <div style="margin-bottom:36px;">
+          <h2 style="font-size:1.35rem;margin-bottom:14px;">{cat}</h2>
+          <div class="faq-list">
+            {allFaqs
+              .filter((f) => f.category === cat)
+              .map((faq) => (
+                <details class="faq-item">
+                  <summary>{faq.question}</summary>
+                  <div class="faq-answer">{faq.answer}</div>
+                </details>
+              ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="cta-banner" style="margin-top:32px;">
+        <div>
+          <h2>Still Have a Specific Question?</h2>
+          <p>Message our Kataragama studio team directly for honest advice on paper stocks, binding, or PC troubleshooting.</p>
+        </div>
+        <a class="btn btn-white" href="/contact/">Ask PRO TECH SOLUTIONS</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

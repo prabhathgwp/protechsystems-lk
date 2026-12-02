@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page Not Found (404) | PRO TECH SOLUTIONS"
+  description="The requested page could not be found on protechsystems.lk. Browse our printing services, free tools, or print & IT guides."
+  canonicalPath="/404.html"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="section" style="min-height:70vh;display:flex;align-items:center;">
+    <div class="container" style="text-align:center;max-width:580px;">
+      <span class="badge">Error 404</span>
+      <h1 style="margin-top:14px;">Page Not Found</h1>
+      <p class="section-lead" style="margin-bottom:26px;">
+        The page you requested may have moved or no longer exists. Explore our services, free calculators, or search our print &amp; IT guides.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+        <a class="btn btn-primary" href="/">Back to Homepage</a>
+        <a class="btn btn-outline" href="/services/">Services &amp; Pricing</a>
+        <a class="btn btn-outline" href="/search/">Search Site</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
