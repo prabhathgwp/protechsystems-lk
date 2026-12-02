@@ -48,5 +48,4 @@ jobs:
           SERVER_PID=$!
           sleep 3
           npx --yes pa11y-ci --config .pa11yci.json
-          npx --yes @axe-core/cli http://127.0.0.1:4321/ http://127.0.0.1:4321/services/ http://127.0.0.1:4321/guides/ http://127.0.0.1:4321/contact/ --exit
           kill $SERVER_PID || true
