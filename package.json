@@ -21,7 +21,7 @@
     "sharp": "^0.33.5"
   },
   "devDependencies": {
-    "html-validate": "^9.4.0",
+    "html-validate": "^11.26.0",
     "pagefind": "^1.3.0",
     "typescript": "^5.8.2"
   }
